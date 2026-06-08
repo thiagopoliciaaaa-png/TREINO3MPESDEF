@@ -1,0 +1,1503 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PMES 2026 — Soldado PM — História do Brasil e ES — Módulo 03</title>
+<style>
+:root {
+  --bg: #0d0f14;
+  --bg2: #13161e;
+  --bg3: #1a1e2a;
+  --card: #1e2235;
+  --card2: #252a3d;
+  --border: #2e3450;
+  --gold: #c9a84c;
+  --gold2: #e8c86d;
+  --red: #8b1a1a;
+  --red2: #c0392b;
+  --blue: #1a2a5e;
+  --blue2: #2980b9;
+  --green: #1a5e2a;
+  --green2: #27ae60;
+  --text: #e8eaf0;
+  --text2: #a8adc0;
+  --text3: #6b7194;
+  --accent: #c9a84c;
+  --shadow: 0 4px 24px rgba(0,0,0,0.5);
+}
+.light-mode {
+  --bg: #f0f2f8;
+  --bg2: #e4e8f0;
+  --bg3: #d8dce8;
+  --card: #ffffff;
+  --card2: #f4f6fc;
+  --border: #c0c8e0;
+  --text: #1a1e2a;
+  --text2: #3a4060;
+  --text3: #6b7194;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'Segoe UI',system-ui,sans-serif;font-size:16px;line-height:1.7;transition:background .3s,color .3s}
+a{color:var(--gold);text-decoration:none}
+
+/* PROGRESS BAR */
+#progress-bar{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--gold),var(--red2));z-index:9999;transition:width .2s}
+
+/* NAV */
+#navbar{position:fixed;top:3px;left:0;right:0;background:rgba(13,15,20,.96);backdrop-filter:blur(10px);border-bottom:1px solid var(--border);z-index:999;display:flex;align-items:center;justify-content:space-between;padding:0 1.5rem;height:56px}
+#navbar .brand{font-size:.85rem;font-weight:700;color:var(--gold);letter-spacing:.5px}
+#nav-links{display:flex;gap:.15rem;align-items:center;flex-wrap:wrap}
+#nav-links a{color:var(--text2);font-size:.72rem;padding:.3rem .55rem;border-radius:6px;transition:all .2s;font-weight:500;white-space:nowrap}
+#nav-links a:hover{background:var(--card2);color:var(--gold)}
+#theme-btn{background:var(--card2);border:1px solid var(--border);color:var(--text);padding:.3rem .7rem;border-radius:8px;cursor:pointer;font-size:.8rem;transition:all .2s}
+#theme-btn:hover{border-color:var(--gold);color:var(--gold)}
+
+/* HERO */
+#hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:6rem 2rem 4rem;background:radial-gradient(ellipse at 50% 30%, #1a2a5e44 0%, transparent 70%), radial-gradient(ellipse at 80% 70%, #8b1a1a33 0%, transparent 60%),var(--bg)}
+.hero-badge{display:inline-block;background:var(--gold);color:#0d0f14;font-size:.7rem;font-weight:800;letter-spacing:2px;padding:.3rem 1rem;border-radius:20px;margin-bottom:1.5rem;text-transform:uppercase}
+#hero h1{font-size:clamp(2rem,5vw,3.5rem);font-weight:900;line-height:1.15;margin-bottom:.8rem;background:linear-gradient(135deg,var(--gold2),#fff,var(--gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+#hero h2{font-size:clamp(1rem,2.5vw,1.4rem);color:var(--text2);font-weight:400;margin-bottom:2rem}
+.hero-tags{display:flex;gap:.5rem;flex-wrap:wrap;justify-content:center;margin-bottom:2.5rem}
+.hero-tag{background:var(--card2);border:1px solid var(--border);color:var(--text2);font-size:.75rem;padding:.3rem .8rem;border-radius:20px}
+.hero-btns{display:flex;gap:1rem;flex-wrap:wrap;justify-content:center}
+.btn{display:inline-flex;align-items:center;gap:.4rem;padding:.75rem 1.5rem;border-radius:10px;font-weight:700;font-size:.9rem;cursor:pointer;transition:all .2s;border:none}
+.btn-gold{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#0d0f14}
+.btn-gold:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(201,168,76,.4)}
+.btn-outline{background:transparent;border:2px solid var(--border);color:var(--text2)}
+.btn-outline:hover{border-color:var(--gold);color:var(--gold)}
+
+/* SECTION */
+.section{padding:5rem 0}
+.container{max-width:1100px;margin:0 auto;padding:0 1.5rem}
+.section-title{font-size:clamp(1.5rem,3vw,2.2rem);font-weight:800;color:var(--gold);margin-bottom:.5rem}
+.section-sub{color:var(--text2);margin-bottom:2.5rem;font-size:1rem}
+.section-divider{height:1px;background:linear-gradient(90deg,var(--gold)33,transparent);margin-bottom:3rem}
+
+/* TIMELINE */
+.timeline{position:relative;padding-left:2rem}
+.timeline::before{content:'';position:absolute;left:0;top:0;bottom:0;width:2px;background:linear-gradient(180deg,var(--gold),var(--red2),var(--blue2))}
+.tl-item{position:relative;margin-bottom:2rem;padding-left:1.5rem}
+.tl-dot{position:absolute;left:-2.4rem;top:.35rem;width:14px;height:14px;border-radius:50%;background:var(--gold);border:2px solid var(--bg);box-shadow:0 0 0 2px var(--gold)}
+.tl-year{font-size:.75rem;font-weight:700;color:var(--gold);letter-spacing:1px;text-transform:uppercase;margin-bottom:.2rem}
+.tl-title{font-weight:700;font-size:1rem;color:var(--text);margin-bottom:.3rem}
+.tl-desc{font-size:.9rem;color:var(--text2)}
+
+/* CARDS */
+.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.5rem;margin-bottom:1.5rem;box-shadow:var(--shadow);transition:border-color .2s}
+.card:hover{border-color:var(--gold)55}
+.card-title{font-size:1.1rem;font-weight:700;margin-bottom:.8rem;display:flex;align-items:center;gap:.5rem}
+.card-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem}
+
+/* MODULE HEADER */
+.mod-header{background:linear-gradient(135deg,var(--card),var(--card2));border:1px solid var(--border);border-left:4px solid var(--gold);border-radius:0 14px 14px 0;padding:1.5rem 2rem;margin-bottom:2rem}
+.mod-number{font-size:.75rem;font-weight:700;color:var(--gold);letter-spacing:2px;text-transform:uppercase}
+.mod-title{font-size:clamp(1.3rem,3vw,2rem);font-weight:900;color:var(--text);margin:.3rem 0}
+.mod-period{font-size:.9rem;color:var(--text2)}
+
+/* TOPIC */
+.topic{background:var(--card);border:1px solid var(--border);border-radius:14px;margin-bottom:1.5rem;overflow:hidden}
+.topic-header{padding:1.2rem 1.5rem;cursor:pointer;display:flex;align-items:center;justify-content:space-between;transition:background .2s}
+.topic-header:hover{background:var(--card2)}
+.topic-header h3{font-size:1.05rem;font-weight:700;display:flex;align-items:center;gap:.5rem}
+.topic-arrow{font-size:1rem;transition:transform .3s;color:var(--gold)}
+.topic-body{padding:0 1.5rem;max-height:0;overflow:hidden;transition:max-height .4s ease,padding .3s}
+.topic-body.open{max-height:9000px;padding:0 1.5rem 1.5rem}
+
+/* ALERT BOXES */
+.alert{border-radius:10px;padding:1rem 1.2rem;margin:1rem 0;display:flex;gap:.75rem;align-items:flex-start;font-size:.92rem}
+.alert-icon{font-size:1.2rem;flex-shrink:0;margin-top:.1rem}
+.alert-gold{background:rgba(201,168,76,.1);border-left:3px solid var(--gold)}
+.alert-red{background:rgba(192,57,43,.12);border-left:3px solid var(--red2)}
+.alert-blue{background:rgba(41,128,185,.12);border-left:3px solid var(--blue2)}
+.alert-green{background:rgba(39,174,96,.12);border-left:3px solid var(--green2)}
+.alert-title{font-weight:700;margin-bottom:.2rem;color:var(--gold)}
+.alert-red .alert-title{color:var(--red2)}
+.alert-blue .alert-title{color:var(--blue2)}
+.alert-green .alert-title{color:var(--green2)}
+
+/* COMPARISON TABLE */
+.comp-table{width:100%;border-collapse:collapse;margin:1rem 0;font-size:.88rem}
+.comp-table th{background:var(--card2);color:var(--gold);padding:.7rem 1rem;text-align:left;border:1px solid var(--border);font-size:.8rem;text-transform:uppercase;letter-spacing:.5px}
+.comp-table td{padding:.65rem 1rem;border:1px solid var(--border);color:var(--text2);vertical-align:top}
+.comp-table tr:nth-child(even) td{background:rgba(255,255,255,.02)}
+
+/* MIND MAP */
+.mindmap{background:var(--bg3);border:1px solid var(--border);border-radius:12px;padding:1.5rem;margin:1rem 0}
+.mm-center{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#0d0f14;font-weight:800;padding:.5rem 1.2rem;border-radius:20px;display:inline-block;margin-bottom:1rem;font-size:.9rem}
+.mm-branch{margin:.4rem 0 .4rem 1.5rem;padding-left:1rem;border-left:2px solid var(--gold)44}
+.mm-branch > span{font-weight:700;color:var(--text);font-size:.9rem}
+.mm-leaf{color:var(--text2);font-size:.85rem;margin:.2rem 0 .2rem 1.2rem;padding-left:.8rem;border-left:1px solid var(--border)}
+
+/* FLASH CARDS */
+.flash-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1rem;margin:1rem 0}
+.flash-card{background:var(--card2);border:1px solid var(--border);border-radius:10px;padding:1rem;cursor:pointer;transition:all .2s;text-align:center}
+.flash-card:hover{border-color:var(--gold);transform:translateY(-2px)}
+.flash-q{font-size:.85rem;color:var(--text2);margin-bottom:.5rem}
+.flash-a{font-size:.9rem;font-weight:700;color:var(--gold);display:none}
+.flash-card.flipped .flash-a{display:block}
+.flash-card.flipped .flash-q{color:var(--text3)}
+
+/* QUIZ */
+.quiz-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.8rem;margin-bottom:2rem;box-shadow:var(--shadow)}
+.quiz-num{font-size:.75rem;font-weight:700;color:var(--gold);letter-spacing:1px;text-transform:uppercase;margin-bottom:.8rem}
+.quiz-enunciado{font-size:.95rem;color:var(--text);margin-bottom:.5rem;line-height:1.7}
+.quiz-source{font-size:.78rem;color:var(--text3);font-style:italic;margin-bottom:1.2rem;padding:.5rem;background:var(--bg3);border-radius:6px}
+.quiz-alts{list-style:none;display:flex;flex-direction:column;gap:.5rem;margin-bottom:1.2rem}
+.quiz-alt{padding:.75rem 1rem;border-radius:8px;border:1.5px solid var(--border);cursor:pointer;transition:all .2s;font-size:.92rem;color:var(--text2);display:flex;align-items:flex-start;gap:.6rem}
+.quiz-alt:hover:not(.disabled){border-color:var(--gold);background:rgba(201,168,76,.08);color:var(--text)}
+.quiz-alt.correct{border-color:var(--green2)!important;background:rgba(39,174,96,.15)!important;color:#2ecc71!important;font-weight:700}
+.quiz-alt.wrong{border-color:var(--red2)!important;background:rgba(192,57,43,.15)!important;color:#e74c3c!important}
+.quiz-alt.disabled{cursor:default}
+.quiz-alt-letter{font-weight:800;min-width:1.2rem;color:var(--gold)}
+.quiz-alt.correct .quiz-alt-letter{color:#2ecc71}
+.quiz-alt.wrong .quiz-alt-letter{color:#e74c3c}
+.quiz-feedback{padding:.8rem 1rem;border-radius:8px;font-weight:700;margin-bottom:1rem;display:none}
+.feedback-ok{background:rgba(39,174,96,.15);border:1px solid var(--green2);color:#2ecc71}
+.feedback-err{background:rgba(192,57,43,.15);border:1px solid var(--red2);color:#e74c3c}
+.quiz-comment{background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:1.2rem;margin-top:.8rem;display:none;font-size:.88rem;color:var(--text2)}
+.quiz-comment.show{display:block}
+.quiz-comment h4{color:var(--gold);font-size:.9rem;margin-bottom:.6rem}
+.quiz-comment .gabarito-tag{display:inline-block;background:var(--green2);color:#fff;font-weight:800;font-size:.78rem;padding:.2rem .7rem;border-radius:4px;margin-bottom:.8rem}
+.quiz-comment .item-a{margin:.4rem 0;padding:.4rem .6rem;border-radius:4px;font-size:.86rem}
+.quiz-comment .item-corr{background:rgba(39,174,96,.1);border-left:3px solid var(--green2)}
+.quiz-comment .item-err{background:rgba(192,57,43,.08);border-left:3px solid var(--red2)44}
+.quiz-btns{display:flex;gap:.7rem;flex-wrap:wrap}
+.qbtn{padding:.5rem 1rem;border-radius:8px;cursor:pointer;font-size:.82rem;font-weight:600;border:1px solid var(--border);background:var(--card2);color:var(--text2);transition:all .2s}
+.qbtn:hover{border-color:var(--gold);color:var(--gold)}
+.qbtn-primary{background:var(--gold);border-color:var(--gold);color:#0d0f14}
+.qbtn-primary:hover{background:var(--gold2);border-color:var(--gold2);color:#0d0f14}
+
+/* RESULTS */
+#results-panel{background:linear-gradient(135deg,var(--card),var(--card2));border:1px solid var(--border);border-radius:16px;padding:2.5rem;text-align:center;display:none}
+.result-score{font-size:4rem;font-weight:900;background:linear-gradient(135deg,var(--gold),var(--gold2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.result-label{font-size:1.1rem;color:var(--text2);margin-bottom:1.5rem}
+.result-bars{display:flex;gap:2rem;justify-content:center;margin:1.5rem 0;flex-wrap:wrap}
+.rbar{text-align:center}
+.rbar-val{font-size:2rem;font-weight:800}
+.rbar-lbl{font-size:.8rem;color:var(--text3)}
+.rbar-ok .rbar-val{color:var(--green2)}
+.rbar-err .rbar-val{color:var(--red2)}
+.result-msg{font-size:1.05rem;color:var(--text2);margin:1rem 0 2rem;padding:1rem;background:var(--bg3);border-radius:10px}
+
+/* BACK TO TOP */
+#back-top{position:fixed;bottom:2rem;right:2rem;background:var(--gold);color:#0d0f14;border:none;border-radius:50%;width:44px;height:44px;font-size:1.2rem;cursor:pointer;box-shadow:0 4px 16px rgba(201,168,76,.4);display:none;align-items:center;justify-content:center;transition:all .2s;z-index:999}
+#back-top:hover{transform:scale(1.1)}
+#back-top.show{display:flex}
+
+/* TAGS */
+.tag{display:inline-block;font-size:.72rem;font-weight:700;padding:.2rem .6rem;border-radius:4px;margin:.1rem;text-transform:uppercase;letter-spacing:.5px}
+.tag-gold{background:rgba(201,168,76,.2);color:var(--gold);border:1px solid var(--gold)44}
+.tag-red{background:rgba(192,57,43,.2);color:var(--red2);border:1px solid var(--red2)44}
+.tag-blue{background:rgba(41,128,185,.2);color:var(--blue2);border:1px solid var(--blue2)44}
+.tag-green{background:rgba(39,174,96,.2);color:var(--green2);border:1px solid var(--green2)44}
+
+/* HIGHLIGHT */
+strong{color:var(--text);font-weight:700}
+em{color:var(--gold);font-style:normal;font-weight:600}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  #nav-links{display:none}
+  #navbar{padding:0 1rem}
+  .container{padding:0 1rem}
+  .section{padding:3rem 0}
+  .comp-table{font-size:.78rem}
+  .comp-table th,.comp-table td{padding:.5rem .6rem}
+}
+@media(max-width:480px){
+  #hero h1{font-size:1.8rem}
+  .mod-title{font-size:1.2rem}
+  .quiz-card{padding:1.2rem}
+}
+
+/* SECTION SEPARATORS */
+.wave-divider{height:60px;overflow:hidden;margin:-1px 0}
+.wave-divider svg{display:block;width:100%;height:60px}
+
+/* FOOTER */
+footer{background:var(--bg2);border-top:1px solid var(--border);padding:2.5rem;text-align:center;color:var(--text3);font-size:.85rem}
+footer strong{color:var(--gold)}
+</style>
+</head>
+<body id="body">
+<div id="progress-bar" style="width:0%"></div>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="brand">⚔️ PMES 2026</div>
+  <div id="nav-links">
+    <a href="#hero">Início</a>
+    <a href="#timeline">Linha do Tempo</a>
+    <a href="#modulo1">Módulo 1</a>
+    <a href="#modulo2">Módulo 2</a>
+    <a href="#modulo3">Módulo 3</a>
+    <a href="#modulo4">Módulo 4</a>
+    <a href="#mapas">Mapas Mentais</a>
+    <a href="#quiz">Treinamento</a>
+    <a href="#results">Resultado</a>
+  </div>
+  <button id="theme-btn" onclick="toggleTheme()">☀️ Claro</button>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-badge">Módulo 03 — PMES 2026</div>
+  <h1>História do Brasil<br>e do Espírito Santo</h1>
+  <h2>Banca IDECAN · Soldado PM · Concurso PMES 2026</h2>
+  <div class="hero-tags">
+    <span class="hero-tag">⚖️ Brasil Colonial</span>
+    <span class="hero-tag">👑 Império</span>
+    <span class="hero-tag">🏭 República Velha</span>
+    <span class="hero-tag">🔥 Era Vargas</span>
+    <span class="hero-tag">🏗️ JK</span>
+    <span class="hero-tag">🪖 Regime Militar</span>
+  </div>
+  <div class="hero-btns">
+    <a href="#modulo1" class="btn btn-gold">📚 Estudar Teoria</a>
+    <a href="#quiz" class="btn btn-outline">🎯 Ir para Questões</a>
+  </div>
+  <p style="color:var(--text3);font-size:.82rem;margin-top:2rem">Material criado por <strong style="color:var(--gold)">Professor Thiago Oliveira</strong> · @proftholiveira · Tropa de Elite de Questões — PMES</p>
+</section>
+
+<!-- TIMELINE -->
+<section class="section" id="timeline" style="background:var(--bg2)">
+<div class="container">
+  <div class="section-title">⏳ Linha do Tempo Geral</div>
+  <div class="section-sub">Do Brasil Colonial ao fim do Regime Militar</div>
+  <div class="section-divider"></div>
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-year">1534–1535</div>
+      <div class="tl-title">🏝️ Capitanias Hereditárias e fundação do ES</div>
+      <div class="tl-desc">D. João III cria o sistema de capitanias. Vasco Fernandes Coutinho chega ao Espírito Santo em 23 de maio de 1535, funda o primeiro povoamento na Prainha (Vila Velha).</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-year">1549</div>
+      <div class="tl-title">✝️ Jesuítas chegam ao Brasil</div>
+      <div class="tl-desc">A Companhia de Jesus chega com Manoel da Nóbrega. Início da catequização sistemática dos povos indígenas no Brasil colonial.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-year">1553–1597</div>
+      <div class="tl-title">✨ José de Anchieta no Espírito Santo</div>
+      <div class="tl-desc">Anchieta atua como missionário no ES, fixa-se em Rerigtiba (atual Anchieta) de 1579 até sua morte em 9/06/1597. Canonizado pela Igreja Católica em 2014.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-year">1562</div>
+      <div class="tl-title">⛪ Fundação do Convento da Penha</div>
+      <div class="tl-desc">Frei Pedro Palácios funda a primeira capela dedicada a São Francisco de Assis, que se tornaria o Convento da Penha, um dos santuários mais antigos do Brasil.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-year">1825–1828</div>
+      <div class="tl-title">⚔️ Guerra da Cisplatina</div>
+      <div class="tl-desc">Brasil enfrenta as Províncias Unidas do Rio da Prata pela Província Cisplatina. Derrota em Ituzaingó (1827). Com mediação inglesa, o Uruguai surge como país independente em 1828.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-year">1831</div>
+      <div class="tl-title">📜 Lei "para inglês ver"</div>
+      <div class="tl-desc">Lei de 7 de novembro de 1831 proíbe formalmente o tráfico negreiro, mas não é aplicada. Expressão "para inglês ver" nasce deste episódio — lei criada para satisfazer a Inglaterra sem alterar a prática escravista.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-year">1889</div>
+      <div class="tl-title">🇧🇷 Proclamação da República</div>
+      <div class="tl-desc">Fim do Império. Início da República Velha (1889–1930). O Rio de Janeiro passa a ser o centro das reformas urbanas e sanitárias nas décadas seguintes.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-year">1904</div>
+      <div class="tl-title">💉 Revolta da Vacina</div>
+      <div class="tl-desc">Governo Rodrigues Alves decreta vacinação obrigatória contra a varíola. População reage com violência. Oswaldo Cruz lidera a campanha sanitária. Marco da modernização autoritária da República Velha.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-year">1929–1930</div>
+      <div class="tl-title">☕ Crise do Café e Ascensão de Vargas</div>
+      <div class="tl-desc">Crash de 1929 destrói a economia cafeeira. Superprodução e queda de preços. Getúlio Vargas chega ao poder em 1930 e cria a "cota de sacrifício" para tentar salvar o setor.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-year">1956–1961</div>
+      <div class="tl-title">🏗️ Governo JK e Plano de Metas</div>
+      <div class="tl-desc">"50 anos em 5". Plano de Metas divide investimentos em 5 setores. Brasília inaugurada como "meta-síntese". CEPAL fundamenta o desenvolvimentismo. Debate: relatório oficial x historiografia crítica.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-year">1979–1985</div>
+      <div class="tl-title">🪖 Governo Figueiredo e Abertura Política</div>
+      <div class="tl-desc">Última fase do regime militar. "Abertura lenta, gradual e segura". Programa "A Semana do Presidente" como propaganda institucional. Crise econômica e pressão popular por redemocratização.</div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- MÓDULO 1 -->
+<section class="section" id="modulo1">
+<div class="container">
+  <div class="mod-header">
+    <div class="mod-number">Módulo 01</div>
+    <div class="mod-title">Brasil e Espírito Santo Colonial</div>
+    <div class="mod-period">⏳ Séculos XVI – XVIII</div>
+  </div>
+
+  <!-- TÓPICO 1.1 -->
+  <div class="topic" id="t11">
+    <div class="topic-header" onclick="toggleTopic('t11')">
+      <h3>🏝️ 1.1 Capitanias Hereditárias e a Fundação do Espírito Santo</h3>
+      <span class="topic-arrow">▼</span>
+    </div>
+    <div class="topic-body open">
+      <div class="alert alert-blue">
+        <div class="alert-icon">🌐</div>
+        <div><div class="alert-title">Contexto Histórico</div>Estamos no século XVI. Portugal acabou de "descobrir" o Brasil em 1500, mas por 30 anos praticamente ignorou a nova terra — só extraía pau-brasil com ajuda dos indígenas. Com o risco de perder a terra para espanhóis e franceses, D. João III precisou de uma solução barata e rápida para colonizar.</div>
+      </div>
+      <p>A solução foi o <strong>Sistema de Capitanias Hereditárias (1534)</strong>. O rei dividiu o litoral brasileiro em 15 faixas de terra, doadas a nobres portugueses chamados <em>donatários</em>. Esses nobres recebiam o direito de explorar, colonizar e defender a terra, pagando um percentual à Coroa. Era um projeto estratégico de colonização sem gastos para o governo português.</p>
+      <div class="alert alert-gold">
+        <div class="alert-icon">📌</div>
+        <div><div class="alert-title">Conceito-chave</div><strong>Donatário</strong> = nobre que recebeu a capitania. Ele tinha poder quase absoluto na sua faixa de terra: fundar vilas, distribuir terras (sesmarias), cobrar impostos e fazer guerra. Era praticamente um "mini-rei" na colônia.</div>
+      </div>
+      <p>No Espírito Santo, o donatário foi <strong>Vasco Fernandes Coutinho</strong>, um militar veterano de guerras em África e na Índia. Ele desembarcou na <strong>Prainha (atual Vila Velha) em 23 de maio de 1535</strong> — uma data que você precisa gravar na memória para a prova.</p>
+      <p>Ele dividiu a capitania em <strong>sesmarias</strong> (lotes de terra) distribuídas entre os 60 colonizadores que o acompanharam, e <strong>batizou a terra de Espírito Santo</strong> por ter chegado no período de Pentecostes (festa cristã que celebra a vinda do Espírito Santo).</p>
+      <div class="card-grid">
+        <div class="card">
+          <div class="card-title">🗺️ O que eram Sesmarias?</div>
+          <p style="font-size:.9rem;color:var(--text2)">Lotes de terra distribuídos pelo donatário. O receptor era obrigado a cultivar a terra em determinado prazo ou devolvê-la. Foi o embrião da grande propriedade rural brasileira que persiste até hoje.</p>
+        </div>
+        <div class="card">
+          <div class="card-title">⚠️ Por que a maioria das capitanias fracassou?</div>
+          <p style="font-size:.9rem;color:var(--text2)">A maioria dos donatários não tinha recursos financeiros suficientes para manter a empreitada. O ES também passou por dificuldades iniciais. Só Pernambuco e São Vicente prosperaram de início, graças ao açúcar.</p>
+        </div>
+      </div>
+      <table class="comp-table">
+        <tr><th>Aspecto</th><th>Capitanias Hereditárias (1534)</th><th>Governo-Geral (1549)</th></tr>
+        <tr><td>Quem governa</td><td>Donatários privados</td><td>Governador-geral nomeado pelo rei</td></tr>
+        <tr><td>Objetivo</td><td>Colonizar a baixo custo para Portugal</td><td>Centralizar e reorganizar a colônia</td></tr>
+        <tr><td>Resultado</td><td>Maioria fracassou; 2 prosperaram</td><td>Maior controle da Coroa sobre o Brasil</td></tr>
+        <tr><td>Herança</td><td>Estrutura fundiária concentrada</td><td>Salvador como capital; chegada dos jesuítas</td></tr>
+      </table>
+      <div class="alert alert-gold">
+        <div class="alert-icon">🎯</div>
+        <div><div class="alert-title">A IDECAN pode cobrar assim:</div>
+          <ul style="font-size:.9rem;padding-left:1rem;color:var(--text2)">
+            <li>Data de chegada de Vasco Fernandes Coutinho ao ES: <strong>23 de maio de 1535</strong></li>
+            <li>Local do desembarque: <strong>Prainha / Vila Velha</strong></li>
+            <li>Por que chamou a terra de Espírito Santo: <strong>Pentecostes</strong></li>
+            <li>Quem era Vasco Fernandes Coutinho: <strong>primeiro donatário da Capitania do Espírito Santo</strong></li>
+          </ul>
+        </div>
+      </div>
+      <div class="alert alert-red">
+        <div class="alert-icon">⚠️</div>
+        <div><div class="alert-title">Pegadinha de prova:</div>A banca pode trocar Vasco Fernandes Coutinho por outros nomes como <strong>Martim Afonso de Sousa</strong> (donatário de São Vicente), <strong>Duarte Coelho</strong> (Pernambuco) ou <strong>Gago Coutinho</strong> (aviador do século XX — sem relação com a colonização!). Cuidado!</div>
+      </div>
+      <div class="alert alert-green">
+        <div class="alert-icon">🧠</div>
+        <div><div class="alert-title">Memorize assim:</div><strong>"Vasco veio, Pentecostes lembrou, Espírito Santo chamou — 1535, 23 de maio, Vila Velha chegou."</strong></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TÓPICO 1.2 -->
+  <div class="topic" id="t12">
+    <div class="topic-header" onclick="toggleTopic('t12')">
+      <h3>✝️ 1.2 Ordens Religiosas, Jesuítas e José de Anchieta</h3>
+      <span class="topic-arrow">▼</span>
+    </div>
+    <div class="topic-body open">
+      <div class="alert alert-blue">
+        <div class="alert-icon">🌐</div>
+        <div><div class="alert-title">Contexto Histórico</div>A Igreja Católica e a Coroa Portuguesa eram inseparáveis. Colonizar o Brasil significava também <em>catequizar</em> — converter os indígenas ao catolicismo. Isso servia dois propósitos: espalhar a fé cristã E criar mão de obra dócil para a colônia.</div>
+      </div>
+      <p>A <strong>Companhia de Jesus (Jesuítas)</strong> foi a principal ordem religiosa missionária no Brasil colonial. Fundada por Santo Inácio de Loyola em 1534, chegou ao Brasil em <strong>1549</strong> com Manoel da Nóbrega, junto com o primeiro Governador-Geral, Tomé de Sousa.</p>
+      <p>Os jesuítas criaram os <strong>aldeamentos</strong> (locais onde os indígenas eram concentrados e catequizados), <strong>colégios</strong> e <strong>missões</strong>. A aculturação — processo de substituição da cultura indígena pela europeia — era o objetivo central desta estratégia.</p>
+      <div class="card">
+        <div class="card-title">✨ José de Anchieta — O Apóstolo do Brasil</div>
+        <p style="font-size:.92rem;color:var(--text2)">Nascido em 1534, nas Ilhas Canárias. Veio ao Brasil em 1553. Visitou o Espírito Santo a partir desse ano, pelo menos uma vez por ano. Em 1579, fixou-se em <strong>Rerigtiba</strong> (palavra tupi que significa "lugar de muitas ostras" — atual cidade de Anchieta/ES). Liderou a ordem no ES de 1587 a 1592. <strong>Faleceu em 9 de junho de 1597</strong>. Foi canonizado pelo Papa Francisco em 2014.</p>
+        <div style="margin-top:.8rem">
+          <span class="tag tag-gold">🎯 Cobrado pela IDECAN</span>
+          <span class="tag tag-blue">Companhia de Jesus</span>
+          <span class="tag tag-green">ES Colonial</span>
+        </div>
+      </div>
+      <table class="comp-table">
+        <tr><th>Ordem Religiosa</th><th>Nome Popular</th><th>Chegada ao Brasil</th><th>Atuação Principal</th></tr>
+        <tr><td><strong>Companhia de Jesus</strong></td><td>Jesuítas</td><td>1549</td><td>Catequização, colégios, aldeamentos — principais no ES</td></tr>
+        <tr><td>Ordem dos Frades Menores</td><td>Franciscanos</td><td>1585</td><td>Missões no Nordeste e RJ; Convento da Penha (ES)</td></tr>
+        <tr><td>Ordem de São Bento</td><td>Beneditinos</td><td>1581</td><td>Mosteiros, economia agrária, Salvador e RJ</td></tr>
+        <tr><td>Ordem dos Pregadores</td><td>Dominicanos</td><td>Posterior</td><td>Inquisição e teologia</td></tr>
+      </table>
+      <div class="alert alert-red">
+        <div class="alert-icon">⚠️</div>
+        <div><div class="alert-title">Pegadinha de prova:</div>A questão sobre Anchieta pergunta a qual ordem ele pertencia. As alternativas incluem Franciscanos e Beneditinos para confundir. A resposta correta é sempre <strong>Companhia de Jesus (Jesuítas)</strong>. Os franciscanos chegaram ao Brasil em 1585 — depois de Anchieta já estar aqui.</div>
+      </div>
+      <div class="alert alert-gold">
+        <div class="alert-icon">🧠</div>
+        <div><div class="alert-title">Memorize assim:</div><strong>"AN-CHIETA = JE-SU-ÍTA"</strong> — as duas palavras têm 4 sílabas. Anchieta = Jesuíta. Simples assim.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TÓPICO 1.3 -->
+  <div class="topic" id="t13">
+    <div class="topic-header" onclick="toggleTopic('t13')">
+      <h3>⛪ 1.3 O Convento da Penha e o Patrimônio Capixaba</h3>
+      <span class="topic-arrow">▼</span>
+    </div>
+    <div class="topic-body">
+      <div class="alert alert-blue">
+        <div class="alert-icon">🌐</div>
+        <div><div class="alert-title">Contexto Histórico</div>A fundação de santuários religiosos não era aleatória. Servia para marcar a presença física da fé cristã no território ocupado, consolidando a posse da terra e a identidade colonial.</div>
+      </div>
+      <p>O <strong>Convento da Penha</strong> é o símbolo máximo do patrimônio histórico capixaba. Fundado por <strong>Frei Pedro Palácios</strong> em <strong>1562</strong>, originalmente como uma pequena <strong>capela dedicada a São Francisco de Assis</strong>. Localiza-se no alto de um penhasco (rochedo) em <strong>Vila Velha</strong>, oferecendo vistas panorâmicas deslumbrantes da Baía de Vitória.</p>
+      <p>Com o tempo, a capelinha foi ampliada e se tornou o <strong>Santuário de Nossa Senhora da Penha</strong>, um dos mais visitados do Brasil. É um dos monumentos mais significativos da identidade e memória capixaba.</p>
+      <div class="card">
+        <div class="card-title">🏛️ Principais marcos religiosos do ES colonial</div>
+        <table class="comp-table" style="margin-top:.5rem">
+          <tr><th>Monumento</th><th>Data</th><th>Local</th><th>Observação</th></tr>
+          <tr><td><strong>Igreja de N. Sra. do Rosário</strong></td><td>1551</td><td>Vila Velha</td><td>Igreja cristã mais antiga do Brasil ainda em funcionamento</td></tr>
+          <tr><td><strong>Convento da Penha</strong></td><td>1562</td><td>Vila Velha</td><td>Fundado por Frei Pedro Palácios; santuário mais visitado do ES</td></tr>
+          <tr><td><strong>Palácio Anchieta</strong></td><td>1551</td><td>Vitória</td><td>Colégio de São Tiago; sede do Executivo estadual</td></tr>
+          <tr><td><strong>Igreja dos Reis Magos</strong></td><td>Séc. XVII</td><td>Nova Almeida (Serra)</td><td>Construída pelos jesuítas; não 1562</td></tr>
+        </table>
+      </div>
+      <div class="alert alert-red">
+        <div class="alert-icon">⚠️</div>
+        <div><div class="alert-title">Pegadinha clássica da IDECAN:</div>A questão pergunta sobre o santuário <em>"fundado em 1562"</em>. A banca coloca como alternativas a Igreja do Rosário (1551, anterior) e o Palácio Anchieta (1551, mas é sede do governo, não santuário). O Convento da Penha é o único santuário fundado especificamente em 1562.</div>
+      </div>
+      <div class="alert alert-gold">
+        <div class="alert-icon">🎯</div>
+        <div><div class="alert-title">A IDECAN pode cobrar assim:</div>
+          <ul style="font-size:.9rem;padding-left:1rem;color:var(--text2)">
+            <li>Quem fundou o Convento da Penha: <strong>Frei Pedro Palácios</strong></li>
+            <li>Ano de fundação: <strong>1562</strong></li>
+            <li>Dedicação original: <strong>São Francisco de Assis</strong></li>
+            <li>Localização: <strong>Vila Velha</strong> (sobre um penhasco)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TÓPICO 1.4 -->
+  <div class="topic" id="t14">
+    <div class="topic-header" onclick="toggleTopic('t14')">
+      <h3>🏹 1.4 Povos Indígenas e o Contato com os Europeus</h3>
+      <span class="topic-arrow">▼</span>
+    </div>
+    <div class="topic-body">
+      <div class="alert alert-blue">
+        <div class="alert-icon">🌐</div>
+        <div><div class="alert-title">Contexto Histórico</div>O território do ES era habitado por diversas nações indígenas antes da chegada dos portugueses. O contato não foi pacífico — o texto da questão 02 deixa isso claro: os indígenas "postaram-se armados na praia" para impedir o desembarque.</div>
+      </div>
+      <p>O litoral do Espírito Santo era habitado predominantemente por grupos de <strong>tronco linguístico Tupi</strong>, especialmente os <strong>Tupinikins</strong> — os mais numerosos no litoral capixaba no momento do contato. Eram agricultores e guerreiros.</p>
+      <p>No interior e nas regiões mais ao norte do ES, habitavam povos de tronco linguístico <strong>Macro-Jê</strong>, como os <strong>Botocudos</strong> (também chamados de <strong>Aimorés</strong>). Eram considerados pelos colonizadores como povos extremamente resistentes e combativos, tornando-se o símbolo da <strong>resistência indígena</strong> na historiografia da ocupação capixaba.</p>
+      <table class="comp-table">
+        <tr><th>Povo</th><th>Tronco Linguístico</th><th>Habitat no ES</th><th>Característica na Prova</th></tr>
+        <tr><td><strong>Tupinikins</strong></td><td>Tupi</td><td>Litoral</td><td>Predominantes no litoral no momento do contato (1535)</td></tr>
+        <tr><td><strong>Botocudos / Aimorés</strong></td><td>Macro-Jê</td><td>Interior / Norte</td><td>Símbolo da resistência; gabarito da IDECAN para "povos do ES"</td></tr>
+        <tr><td>Guaranis</td><td>Tupi</td><td>Sul do Brasil/Paraguai</td><td>NÃO habitavam o ES — pegadinha!</td></tr>
+        <tr><td>Yanomami</td><td>Yanomami</td><td>Amazônia/Norte</td><td>NÃO habitavam o ES — pegadinha!</td></tr>
+        <tr><td>Kaingang</td><td>Macro-Jê</td><td>Sul/Sudeste (planalto)</td><td>NÃO habitavam o ES — pegadinha!</td></tr>
+      </table>
+      <div class="alert alert-red">
+        <div class="alert-icon">⚠️</div>
+        <div><div class="alert-title">Atenção — Questão 02 do Treinamento:</div>A IDECAN considerou os <strong>Botocudos</strong> como gabarito correto para "povos que habitavam o território capixaba". Embora os Tupinikins fossem os predominantes no litoral em 1535, a banca adota essa interpretação para o contexto amplo da ocupação e resistência na Capitania do Espírito Santo. <strong>Em prova, marque Botocudos</strong> quando as outras opções forem Yanomami, Guaranis, Kaingang e Parintintin.</div>
+      </div>
+      <div class="alert alert-gold">
+        <div class="alert-icon">🧠</div>
+        <div><div class="alert-title">Memorize assim:</div><strong>Tupinikins = litoral do ES</strong> (tu-pi-ni-kins começa com TU = TUpi, litoral). <strong>Botocudos = resistência no ES</strong> (boto + cudo = "botou fogo" nos planos dos portugueses).</div>
+      </div>
+
+      <!-- TÓPICO 1.5 -->
+      <div style="margin-top:1.5rem">
+        <h4 style="color:var(--gold);margin-bottom:.8rem">🎨 1.5 A Construção da Memória Histórica — A Pintura de Oscar Pereira da Silva</h4>
+        <p>A forma como a história é contada é sempre uma escolha política. A tela <strong>"Desembarque de Pedro Álvares Cabral em Porto Seguro em 1500"</strong>, de <strong>Oscar Pereira da Silva</strong> (óleo sobre tela, 1900), foi produzida no início do século XX com um propósito claro: construir um <em>mito de fundação</em> da nação brasileira.</p>
+        <p>A pintura retrata o encontro entre portugueses e indígenas como um evento <strong>pacífico, ordeiro e harmônico</strong> — os índios observam, os portugueses chegam, não há batalha. Isso é uma narrativa histórica oficial que <strong>silencia a violência real da colonização</strong>.</p>
+        <div class="alert alert-red">
+          <div class="alert-icon">⚠️</div>
+          <div><div class="alert-title">O que a tela destaca:</div><strong>Caráter pacífico</strong> do encontro — essa é a resposta para a questão 09. Não há igualdade bélica (os portugueses tinham armas de fogo), não há disputa explícita, não há troca cultural. A narrativa visual é de chegada serena, reforçando o mito.</div>
+        </div>
+        <div class="alert alert-gold">
+          <div class="alert-icon">🎯</div>
+          <div><div class="alert-title">A IDECAN pode cobrar assim:</div>O que a tela de Oscar Pereira da Silva representa sobre o encontro entre europeus e indígenas? Resposta: o <strong>caráter pacífico</strong> — o "mito do encontro pacífico" construído pela historiografia oficial no início do séc. XX.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+</section>
+
+<!-- MÓDULO 2 -->
+<section class="section" id="modulo2" style="background:var(--bg2)">
+<div class="container">
+  <div class="mod-header">
+    <div class="mod-number">Módulo 02</div>
+    <div class="mod-title">Brasil Império e Primeira República</div>
+    <div class="mod-period">⏳ Diplomacia, Cidadania e Higiene — Séc. XIX – Início do Séc. XX</div>
+  </div>
+
+  <!-- TÓPICO 2.1 -->
+  <div class="topic" id="t21">
+    <div class="topic-header" onclick="toggleTopic('t21')">
+      <h3>⚔️ 2.1 Guerra da Cisplatina e a Questão do Uruguai</h3>
+      <span class="topic-arrow">▼</span>
+    </div>
+    <div class="topic-body open">
+      <div class="alert alert-blue">
+        <div class="alert-icon">🌐</div>
+        <div><div class="alert-title">Contexto Histórico</div>O século XIX foi o século das consolidações de fronteiras na América do Sul. O Brasil Imperial precisava definir seus limites territoriais — e o sul do continente era uma zona de disputa intensa entre Brasil, Argentina (Províncias Unidas do Rio da Prata) e os próprios moradores da região do Uruguai.</div>
+      </div>
+      <p>A <strong>Província Cisplatina</strong> (atual Uruguai) foi anexada ao Brasil por D. João VI em 1821, após ser conquistada militarmente da Espanha. "Cisplatina" significa <em>"aquém do Rio da Prata"</em> — o território ficava do lado de cá do Prata em relação ao Brasil.</p>
+      <p>Em 1825, a elite local da Cisplatina, apoiada pelas <strong>Províncias Unidas do Rio da Prata</strong> (atual Argentina), declarou a <strong>independência e pediu incorporação à Argentina</strong>. Isso precipitou a <strong>Guerra da Cisplatina (1825–1828)</strong>.</p>
+      <p>O conflito foi um <strong>desastre militar para o Brasil</strong>: derrota na <strong>Batalha de Ituzaingó (1827)</strong> e uma catástrofe financeira para ambos os lados. A <strong>Inglaterra</strong>, interessada em restaurar o comércio e garantir a livre navegação do Rio da Prata, mediou o acordo de paz.</p>
+      <p>O resultado: <strong>Tratado de 1828 → Uruguai surge como país independente</strong>, sem se unir à Argentina nem ao Brasil. Uma solução de compromisso que beneficiou principalmente os interesses britânicos.</p>
+      <table class="comp-table">
+        <tr><th>Aspecto</th><th>Guerra da Cisplatina (1825–1828)</th><th>Guerra do Paraguai (1864–1870)</th></tr>
+        <tr><td>Adversários</td><td>Brasil x Províncias Unidas (Argentina)</td><td>Tríplice Aliança x Paraguai</td></tr>
+        <tr><td>Resultado para o Brasil</td><td>Derrota militar; perda da Cisplatina</td><td>Vitória militar; devastação econômica</td></tr>
+        <tr><td>Resultado territorial</td><td>Uruguai independente</td><td>Fronteiras definidas; Paraguai devastado</td></tr>
+        <tr><td>Mediador externo</td><td>Inglaterra (interesse comercial)</td><td>Sem mediação externa significativa</td></tr>
+        <tr><td>Período</td><td>Primeiro Reinado (D. Pedro I)</td><td>Segundo Reinado (D. Pedro II)</td></tr>
+      </table>
+      <div class="alert alert-red">
+        <div class="alert-icon">⚠️</div>
+        <div><div class="alert-title">Pegadinha clássica:</div>A banca pode colocar "Guerra do Paraguai" ou "Revolução Farroupilha" como alternativas. Lembre: o texto do enunciado fala em <strong>1825, Ituzaingó, independência do Uruguai, mediação inglesa</strong> — isso é sempre a <strong>Guerra da Cisplatina</strong>.</div>
+      </div>
+      <div class="alert alert-gold">
+        <div class="alert-icon">🧠</div>
+        <div><div class="alert-title">Memorize assim:</div><strong>CIS-PLATINA → CISMOU com o Brasil → SAIU (Uruguai independente)</strong>. Data: 1825–1828. Batalha: Ituzaingó (derrota BR). Resultado: Uruguai livre.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TÓPICO 2.2 -->
+  <div class="topic" id="t22">
+    <div class="topic-header" onclick="toggleTopic('t22')">
+      <h3>📜 2.2 Lei "Para Inglês Ver" e a Questão da Escravidão</h3>
+      <span class="topic-arrow">▼</span>
+    </div>
+    <div class="topic-body open">
+      <div class="alert alert-blue">
+        <div class="alert-icon">🌐</div>
+        <div><div class="alert-title">Contexto Histórico</div>A Inglaterra aboliu o tráfico negreiro em 1807 e passou a pressionar outros países a fazerem o mesmo. Para o Brasil, isso era um problema enorme: a economia cafeeira dependia totalmente da mão de obra escrava. A pressão inglesa era tanto moral quanto econômica (a Inglaterra queria vender produtos industrializados ao Brasil — e escravos não compravam produtos).</div>
+      </div>
+      <p>Pelo <strong>Tratado Anglo-Brasileiro de 1826</strong>, o Brasil comprometeu-se a tornar ilegal o tráfico negreiro até março de 1830. Para cumprir formalmente, foi aprovada a <strong>Lei de 7 de novembro de 1831</strong>, que declarava livres todos os escravos vindos de fora do Império.</p>
+      <p>Porém, <strong>a lei nunca foi aplicada</strong>. Não houve fiscalização, não houve punição aos traficantes. O tráfico continuou ilegalmente por mais duas décadas. A lei existia apenas no papel — foi criada para satisfazer os ingleses sem alterar a estrutura escravocrata interna.</p>
+      <div class="card">
+        <div class="card-title">🎭 "Para Inglês Ver" — a origem da expressão</div>
+        <p style="font-size:.92rem;color:var(--text2)">A expressão <strong>"para inglês ver"</strong> nasceu exatamente desse episódio. Significa: <em>algo feito apenas para as aparências, sem intenção real de ser cumprido</em>. Um ato formal que não corresponde à prática real. Hoje, usamos a expressão para qualquer coisa que seja "de fachada", "só na aparência".</p>
+      </div>
+      <table class="comp-table">
+        <tr><th>Aspecto</th><th>Lei de 1831 — "Para Inglês Ver"</th><th>Lei Eusébio de Queirós (1850)</th></tr>
+        <tr><td>Objetivo declarado</td><td>Proibir o tráfico negreiro</td><td>Proibir efetivamente o tráfico</td></tr>
+        <tr><td>Efetividade</td><td>Nenhuma — não aplicada</td><td>Parcialmente efetiva — tráfico diminuiu</td></tr>
+        <tr><td>Motivação</td><td>Satisfazer pressão britânica</td><td>Pressão britânica + interesse interno (crise)</td></tr>
+        <tr><td>Escravo entrava?</td><td>Sim — o tráfico continuou ilegal mas existente</td><td>Tráfico foi drasticamente reduzido</td></tr>
+      </table>
+      <div class="alert alert-red">
+        <div class="alert-icon">⚠️</div>
+        <div><div class="alert-title">Pegadinha de prova:</div>As alternativas erradas para a questão sobre "para inglês ver" geralmente afirmam que o Brasil <em>realmente</em> aplicou a lei, ou que houve parceria genuína com a Inglaterra para abolir a escravidão. <strong>Sempre erro</strong>. A lei foi simbólica, sem aplicação real.</div>
+      </div>
+      <div class="alert alert-gold">
+        <div class="alert-icon">🧠</div>
+        <div><div class="alert-title">Memorize assim:</div><strong>"LEI 1831 = lei da MENTIRA" → fez para o INGLÊS VER mas não para CUMPRir.</strong> A escravidão continuou mais 20 anos após esta lei.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TÓPICO 2.3 -->
+  <div class="topic" id="t23">
+    <div class="topic-header" onclick="toggleTopic('t23')">
+      <h3>💉 2.3 Revolta da Vacina e a Modernização Autoritária</h3>
+      <span class="topic-arrow">▼</span>
+    </div>
+    <div class="topic-body">
+      <div class="alert alert-blue">
+        <div class="alert-icon">🌐</div>
+        <div><div class="alert-title">Contexto Histórico</div>Com a Proclamação da República (1889), o novo regime queria modernizar o Brasil, especialmente o Rio de Janeiro — capital federal e "cartão de visitas" do país. A cidade era assolada por epidemias que matavam milhares: febre amarela, peste bubônica, varíola.</div>
+      </div>
+      <p>No governo <strong>Rodrigues Alves</strong> (1902–1906), o prefeito Pereira Passos promoveu a <strong>reforma urbana autoritária</strong> do Rio ("bota-abaixo") — demolição de cortiços e expulsão dos pobres do centro da cidade. Ao mesmo tempo, o médico <strong>Oswaldo Cruz</strong> foi nomeado Diretor Geral de Saúde Pública e lançou campanhas de saneamento.</p>
+      <p>O estopim foi a decretação da <strong>vacinação obrigatória contra a varíola</strong>. Em novembro de 1904, a população do Rio de Janeiro revoltou-se — a <strong>Revolta da Vacina</strong>. As razões eram múltiplas: descontentamento com a expulsão dos cortiços, desinformação sobre a vacina, e a sensação de violação da privacidade do corpo.</p>
+      <div class="card-grid">
+        <div class="card">
+          <div class="card-title">🦟 Doenças X Método de Combate</div>
+          <table class="comp-table" style="margin:0;font-size:.82rem">
+            <tr><th>Doença</th><th>Método</th></tr>
+            <tr><td>Varíola ⚠️</td><td><strong>Vacinação obrigatória</strong> → causou a revolta</td></tr>
+            <tr><td>Febre amarela</td><td>Combate ao mosquito Aedes</td></tr>
+            <tr><td>Peste bubônica</td><td>Caça aos ratos (pagava por cauda)</td></tr>
+          </table>
+        </div>
+        <div class="card">
+          <div class="card-title">📊 Revolta da Vacina — Resumo</div>
+          <p style="font-size:.88rem;color:var(--text2)"><strong>Ano:</strong> 1904<br><strong>Local:</strong> Rio de Janeiro<br><strong>Causa imediata:</strong> Vacina obrigatória contra <strong>varíola</strong><br><strong>Governo:</strong> Rodrigues Alves<br><strong>Sanitarista:</strong> Oswaldo Cruz<br><strong>Contexto:</strong> Reforma urbana + expulsão dos cortiços</p>
+        </div>
+      </div>
+      <div class="alert alert-red">
+        <div class="alert-icon">⚠️</div>
+        <div><div class="alert-title">Pegadinha clássica — MUITO cobrada:</div>A banca pergunta contra qual doença era a vacina da Revolta da Vacina. As alternativas incluem febre amarela, gripe espanhola, meningite e peste bubônica. <strong>A única correta é VARÍOLA</strong>. Febre amarela era combatida com controle de mosquito, não vacina. Gripe espanhola só chegou em 1918 — 14 anos depois!</div>
+      </div>
+      <div class="alert alert-gold">
+        <div class="alert-icon">🧠</div>
+        <div><div class="alert-title">Memorize assim:</div><strong>VACina → VArÍola → reVOLTA</strong>. As três palavras têm VA. Revolta da Vacina = varíola.</div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- MÓDULO 3 -->
+<section class="section" id="modulo3">
+<div class="container">
+  <div class="mod-header">
+    <div class="mod-number">Módulo 03</div>
+    <div class="mod-title">Era Vargas e o Desenvolvimentismo de JK</div>
+    <div class="mod-period">⏳ 1930–1961 — Do Café à Industrialização</div>
+  </div>
+
+  <!-- TÓPICO 3.1 -->
+  <div class="topic" id="t31">
+    <div class="topic-header" onclick="toggleTopic('t31')">
+      <h3>☕ 3.1 A Crise do Café e a "Cota de Sacrifício"</h3>
+      <span class="topic-arrow">▼</span>
+    </div>
+    <div class="topic-body open">
+      <div class="alert alert-blue">
+        <div class="alert-icon">🌐</div>
+        <div><div class="alert-title">Contexto Histórico</div>O Brasil da Primeira República era chamado de "República do Café com Leite" — a economia dependia quase totalmente da exportação de café. Quando o mundo entrou em crise com o Crash da Bolsa de Nova York em 1929, o preço do café despencou e os estoques se acumularam sem compradores.</div>
+      </div>
+      <p>O <strong>Crash de 1929</strong> destruiu a economia cafeeira brasileira. O Brasil produzia mais café do que o mundo inteiro conseguia consumir — era um caso clássico de <strong>superprodução</strong>. Os fazendeiros ficaram com estoques gigantescos que valiam quase nada.</p>
+      <p>Para enfrentar a crise, o governo de <strong>Getúlio Vargas</strong> (a partir de 1930) implementou a <strong>"cota de sacrifício"</strong>: os fazendeiros eram obrigados a entregar ao Estado uma porcentagem de sua safra. O Estado então <strong>queimava ou destruía o café</strong>. A lógica era: reduzir a oferta global → forçar alta nos preços → salvar a economia cafeeira.</p>
+      <div class="card">
+        <div class="card-title">🔥 Por que queimar café?</div>
+        <p style="font-size:.92rem;color:var(--text2)">É contra-intuitivo queimar alimento, mas a lógica econômica era: se há muito café no mercado, o preço cai. Ao destruir o excesso, o governo reduzia artificialmente a oferta. Com menos café disponível, a lei da oferta e demanda forçaria uma alta nos preços. Era uma forma de <strong>intervenção estatal na economia</strong> — algo novo e revolucionário para a época.</p>
+      </div>
+      <p>O texto da questão 06 do treinamento menciona que <em>"os plantadores de Minas compravam safras capixabas para entregá-las à cota de sacrifício"</em>. Isso mostra que mesmo o café do Espírito Santo foi afetado por essa política nacional.</p>
+      <div class="alert alert-red">
+        <div class="alert-icon">⚠️</div>
+        <div><div class="alert-title">Pegadinha de prova:</div>A banca muda a <strong>data ou o contexto</strong> da cota de sacrifício. As alternativas erradas colocam a política na <em>Primeira Guerra Mundial</em>, nos <em>anos 1950</em>, no <em>final do séc. XIX</em> ou na <em>Revolução Verde dos anos 1970</em>. <strong>A data correta é a década de 1930</strong>, governo Vargas, contexto da crise de 1929.</div>
+      </div>
+      <div class="alert alert-gold">
+        <div class="alert-icon">🧠</div>
+        <div><div class="alert-title">Memorize assim:</div><strong>1929 (crise) → 1930 (Vargas chega) → café queima → "cota de sacrifício" = sacrifício do café para salvar a economia.</strong></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TÓPICO 3.2 -->
+  <div class="topic" id="t32">
+    <div class="topic-header" onclick="toggleTopic('t32')">
+      <h3>🏗️ 3.2 Governo JK e o Plano de Metas</h3>
+      <span class="topic-arrow">▼</span>
+    </div>
+    <div class="topic-body open">
+      <div class="alert alert-blue">
+        <div class="alert-icon">🌐</div>
+        <div><div class="alert-title">Contexto Histórico</div>Nos anos 1950, o Brasil estava em transição: saindo de uma economia agrária e entrando na era industrial. A Guerra Fria dividia o mundo entre capitalismo (EUA) e socialismo (URSS). O Brasil precisava se modernizar e JK apostou tudo no capitalismo industrial.</div>
+      </div>
+      <p><strong>Juscelino Kubitschek</strong> foi eleito presidente em 1955 e governou de <strong>1956 a 1961</strong>. Seu slogan era <strong>"50 anos em 5"</strong> — promessa de fazer o Brasil avançar meio século em apenas um mandato. O instrumento para isso foi o <strong>Plano de Metas</strong>.</p>
+
+      <div class="card">
+        <div class="card-title">📊 Os 5 Setores do Plano de Metas</div>
+        <table class="comp-table" style="margin-top:.5rem">
+          <tr><th>Setor</th><th>Principais Ações</th><th>Resultado (relatório oficial)</th></tr>
+          <tr><td>⚡ <strong>Energia</strong></td><td>Usinas hidrelétricas (Furnas e Três Marias, em MG); expansão da Petrobras (+150% extração)</td><td>Meta alcançada</td></tr>
+          <tr><td>🛣️ <strong>Transporte</strong></td><td>~20.000 km de rodovias; rodoviarismo como modelo</td><td>Meta alcançada</td></tr>
+          <tr><td>🏭 <strong>Indústria</strong></td><td>Montadoras de veículos estrangeiras (VW, Ford, GM); siderurgia</td><td>Meta alcançada</td></tr>
+          <tr><td>📚 <strong>Educação</strong></td><td>Investimentos em escolas técnicas</td><td>Relatório oficial: alcançada*</td></tr>
+          <tr><td>🌽 <strong>Alimentação</strong></td><td>Armazéns e silos; modernização agrícola</td><td>Relatório oficial: alcançada*</td></tr>
+          <tr><td colspan="3" style="font-size:.78rem;color:var(--text3)">*Historiografia crítica questiona o cumprimento real das metas de educação e alimentação.</td></tr>
+        </table>
+      </div>
+
+      <div class="card" style="border-left:4px solid var(--gold)">
+        <div class="card-title">🏙️ Brasília — A "Meta-Síntese"</div>
+        <p style="font-size:.92rem;color:var(--text2)">A construção de <strong>Brasília</strong> foi chamada de <em>meta-síntese</em> porque representava o símbolo de todo o projeto desenvolvimentista: a capital nova, no coração do Brasil, projetada por <strong>Oscar Niemeyer</strong> e <strong>Lúcio Costa</strong>, inaugurada em <strong>21 de abril de 1960</strong>. Ela simbolizava a interiorização do desenvolvimento e a integração das regiões brasileiras.</p>
+      </div>
+
+      <div class="card" style="border-left:4px solid var(--blue2)">
+        <div class="card-title">🎓 A Base Intelectual — CEPAL</div>
+        <p style="font-size:.92rem;color:var(--text2)">O Plano de Metas foi influenciado pela <strong>CEPAL</strong> (<em>Comissão Econômica para a América Latina e o Caribe</em>), órgão da ONU criado em <strong>1948</strong>. A CEPAL defendia a teoria <em>centro-periferia</em>: países periféricos (como o Brasil) precisavam se industrializar para superar o subdesenvolvimento e parar de depender da exportação de produtos primários. Economistas como <strong>Raúl Prebisch</strong> lideraram esse pensamento.</p>
+      </div>
+
+      <div class="alert alert-red">
+        <div class="alert-icon">⚠️</div>
+        <div><div class="alert-title">Ponto crítico — Questão 11 (EsPCEx):</div>A assertiva II diz que as metas de educação e alimentação "não foram alcançadas". A historiografia crítica concorda com isso, mas o <strong>Relatório Oficial de Balanço do Plano de Metas (1961)</strong> declara que 100% das metas foram alcançadas. <strong>A banca EsPCEx adotou o relatório oficial</strong> — portanto a assertiva II é <em>FALSA</em> dentro da lógica da prova. O gabarito é a letra <strong>D (I, III e IV)</strong>.</div>
+      </div>
+
+      <table class="comp-table">
+        <tr><th>Aspecto</th><th>Relatório Oficial do Governo JK (1961)</th><th>Historiografia Crítica</th></tr>
+        <tr><td>Metas de energia e transporte</td><td>Cumpridas ✅</td><td>Cumpridas ✅</td></tr>
+        <tr><td>Metas de indústria</td><td>Cumpridas ✅</td><td>Cumpridas ✅</td></tr>
+        <tr><td>Metas de educação</td><td>Cumpridas ✅</td><td>Negligenciadas ❌</td></tr>
+        <tr><td>Metas de alimentação</td><td>Cumpridas ✅</td><td>Negligenciadas ❌</td></tr>
+        <tr><td>Brasília como meta</td><td>Meta original ✅</td><td>Meta original ✅</td></tr>
+        <tr><td>Dívida externa</td><td>Investimento necessário</td><td>Gerou inflação e endividamento</td></tr>
+      </table>
+
+      <div class="alert alert-gold">
+        <div class="alert-icon">🧠</div>
+        <div><div class="alert-title">Memorize os 5 setores:</div><strong>E-T-I-E-A = "Energia, Transporte, Indústria, Educação, Alimentação"</strong>. Mnemônico: <strong>"EnTramos Industriosos, Educados e Alimentados"</strong> = 50 anos em 5!</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+</section>
+
+<!-- MÓDULO 4 -->
+<section class="section" id="modulo4" style="background:var(--bg2)">
+<div class="container">
+  <div class="mod-header">
+    <div class="mod-number">Módulo 04</div>
+    <div class="mod-title">O Final do Regime Militar e o Processo de Abertura</div>
+    <div class="mod-period">⏳ 1979–1985 — O Brasil Caminha para a Democracia</div>
+  </div>
+
+  <div class="topic" id="t41">
+    <div class="topic-header" onclick="toggleTopic('t41')">
+      <h3>🪖 4.1 Governo Figueiredo e a Abertura Política</h3>
+      <span class="topic-arrow">▼</span>
+    </div>
+    <div class="topic-body open">
+      <div class="alert alert-blue">
+        <div class="alert-icon">🌐</div>
+        <div><div class="alert-title">Contexto Histórico</div>O Regime Militar brasileiro começou em 1964, com o golpe que derrubou João Goulart. Por 21 anos, generais governaram o país. No final dos anos 1970, o regime estava se esgotando: a economia entrou em crise, a população queria democracia, e os militares precisavam de uma saída honrosa.</div>
+      </div>
+      <p><strong>João Batista Figueiredo</strong> foi o último presidente do Regime Militar (1979–1985). Ele herdou o projeto de <strong>"abertura política lenta, gradual e segura"</strong> — processo que visava redemocratizar o país de forma controlada, sem rupturas bruscas que colocassem em risco os interesses militares.</p>
+
+      <div class="card-grid">
+        <div class="card">
+          <div class="card-title">📉 Desafios do Governo Figueiredo</div>
+          <ul style="font-size:.88rem;color:var(--text2);padding-left:1.2rem">
+            <li><strong>Desgaste político:</strong> Pressão crescente por redemocratização</li>
+            <li><strong>Crise econômica:</strong> Inflação alta, dívida externa, choques do petróleo</li>
+            <li><strong>Crise de legitimidade:</strong> Povo nas ruas pedindo eleições diretas</li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="card-title">📺 Estratégia de Propaganda</div>
+          <p style="font-size:.88rem;color:var(--text2)">Em meio ao desgaste, o governo usou a <strong>mídia televisiva</strong> como ferramenta de propaganda institucional. O programa <strong>"A Semana do Presidente"</strong> era um boletim semanal que mostrava as atividades do presidente.</p>
+        </div>
+      </div>
+
+      <div class="card" style="border-left:4px solid var(--gold)">
+        <div class="card-title">📺 "A Semana do Presidente" — Propaganda Institucional</div>
+        <p style="font-size:.92rem;color:var(--text2)">O programa era financiado pelo Estado e veiculado com a concessão de TV dada a Silvio Santos durante o governo Figueiredo. Funcionava como um <em>boletim noticioso</em> dos eventos presidenciais da semana.</p>
+        <div style="margin:.8rem 0">
+          <p style="font-size:.9rem"><strong>Propósitos políticos do programa:</strong></p>
+          <ul style="font-size:.88rem;color:var(--text2);padding-left:1.2rem;margin-top:.4rem">
+            <li>🎭 <strong>Humanização:</strong> Mostrar o presidente como pessoa comum, ativa e trabalhadora</li>
+            <li>🔕 <strong>Mitigação de críticas:</strong> Contrabalançar a imagem negativa com ações positivas</li>
+            <li>🇧🇷 <strong>Ufanismo:</strong> Estimular sentimento de orgulho e progresso nacional</li>
+            <li>📊 <strong>Popularidade:</strong> Tentar elevar a aprovação do governo em momento de crise</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="alert alert-red">
+        <div class="alert-icon">⚠️</div>
+        <div><div class="alert-title">Pegadinha da questão 08:</div>As alternativas erradas falam em "promover o militarismo", "difundir o cristianismo" ou "combater o analfabetismo". <strong>Nenhuma dessas é o objetivo</strong>. O propósito central era <em>estimular o ufanismo e elevar a popularidade governamental</em> — resposta C.</div>
+      </div>
+
+      <table class="comp-table">
+        <tr><th>Aspecto</th><th>Propaganda Regime Militar (Figueiredo)</th><th>Realidade do Período</th></tr>
+        <tr><td>Imagem transmitida</td><td>Presidente ativo, viajante, trabalhador</td><td>Crise econômica intensa, inflação alta</td></tr>
+        <tr><td>Tom do programa</td><td>Otimista, ufanista, progressista</td><td>Greves, movimentos pró-democracia</td></tr>
+        <tr><td>Objetivo declarado</td><td>Informar sobre atividades presidenciais</td><td>Recuperar popularidade</td></tr>
+        <tr><td>Resultado</td><td>Não impediu a redemocratização</td><td>Eleições indiretas em 1985 → fim do regime</td></tr>
+      </table>
+
+      <div class="alert alert-gold">
+        <div class="alert-icon">🧠</div>
+        <div><div class="alert-title">Memorize assim:</div><strong>"SEMANA do Presidente = propaganda para parecer que TRABALHAVA mais do que a crise mostrava"</strong>. Objetivo = ufanismo + popularidade. Não era para promover militarismo, religião ou educação.</div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- MAPAS MENTAIS -->
+<section class="section" id="mapas">
+<div class="container">
+  <div class="section-title">🧠 Mapas Mentais</div>
+  <div class="section-sub">Síntese visual de cada módulo para memorização rápida</div>
+  <div class="section-divider"></div>
+  <div class="card-grid">
+    <div class="mindmap">
+      <div class="mm-center">Módulo 1 — Brasil Colonial / ES</div>
+      <div class="mm-branch">
+        <span>🏝️ Capitanias Hereditárias</span>
+        <div class="mm-leaf">→ 1534 · D. João III · donatários</div>
+        <div class="mm-leaf">→ Vasco F. Coutinho · ES · 1535</div>
+        <div class="mm-leaf">→ Vila Velha / Prainha · 23 de maio</div>
+      </div>
+      <div class="mm-branch">
+        <span>✝️ Ordens Religiosas</span>
+        <div class="mm-leaf">→ Jesuítas (1549) · principais no Brasil</div>
+        <div class="mm-leaf">→ Anchieta · Companhia de Jesus</div>
+        <div class="mm-leaf">→ Rerigtiba (atual Anchieta/ES) · 1597</div>
+      </div>
+      <div class="mm-branch">
+        <span>⛪ Convento da Penha</span>
+        <div class="mm-leaf">→ 1562 · Frei Pedro Palácios</div>
+        <div class="mm-leaf">→ São Francisco de Assis · Vila Velha</div>
+        <div class="mm-leaf">→ Dos mais antigos do Brasil</div>
+      </div>
+      <div class="mm-branch">
+        <span>🏹 Povos Indígenas ES</span>
+        <div class="mm-leaf">→ Tupinikins (litoral) · tronco Tupi</div>
+        <div class="mm-leaf">→ Botocudos/Aimorés · resistência</div>
+        <div class="mm-leaf">→ Tela Oscar Pereira da Silva → mito pacífico</div>
+      </div>
+    </div>
+
+    <div class="mindmap">
+      <div class="mm-center">Módulo 2 — Império e República Velha</div>
+      <div class="mm-branch">
+        <span>⚔️ Guerra da Cisplatina</span>
+        <div class="mm-leaf">→ 1825–1828 · Brasil x Argentina</div>
+        <div class="mm-leaf">→ Ituzaingó (derrota BR) · 1827</div>
+        <div class="mm-leaf">→ Mediação inglesa → Uruguai independente</div>
+      </div>
+      <div class="mm-branch">
+        <span>📜 "Para Inglês Ver"</span>
+        <div class="mm-leaf">→ Lei 7/11/1831 · proibição tráfico</div>
+        <div class="mm-leaf">→ Nunca aplicada · só no papel</div>
+        <div class="mm-leaf">→ Pressão britânica · escravidão continuou</div>
+      </div>
+      <div class="mm-branch">
+        <span>💉 Revolta da Vacina</span>
+        <div class="mm-leaf">→ 1904 · Rio de Janeiro</div>
+        <div class="mm-leaf">→ Contra varíola · Oswaldo Cruz</div>
+        <div class="mm-leaf">→ Rodrigues Alves · bota-abaixo</div>
+      </div>
+    </div>
+
+    <div class="mindmap">
+      <div class="mm-center">Módulo 3 — Vargas e JK</div>
+      <div class="mm-branch">
+        <span>☕ Cota de Sacrifício</span>
+        <div class="mm-leaf">→ Décadas de 1930 · Vargas</div>
+        <div class="mm-leaf">→ Crise 1929 · superprodução café</div>
+        <div class="mm-leaf">→ Queima do café · reduzir oferta</div>
+      </div>
+      <div class="mm-branch">
+        <span>🏗️ Plano de Metas JK</span>
+        <div class="mm-leaf">→ 1956–1961 · "50 anos em 5"</div>
+        <div class="mm-leaf">→ 5 setores: E-T-I-E-A</div>
+        <div class="mm-leaf">→ Brasília = meta-síntese · 1960</div>
+        <div class="mm-leaf">→ CEPAL · teoria centro-periferia</div>
+      </div>
+    </div>
+
+    <div class="mindmap">
+      <div class="mm-center">Módulo 4 — Regime Militar</div>
+      <div class="mm-branch">
+        <span>🪖 Governo Figueiredo</span>
+        <div class="mm-leaf">→ 1979–1985 · último presidente militar</div>
+        <div class="mm-leaf">→ "Abertura lenta, gradual e segura"</div>
+        <div class="mm-leaf">→ Crise econômica + pressão popular</div>
+      </div>
+      <div class="mm-branch">
+        <span>📺 Semana do Presidente</span>
+        <div class="mm-leaf">→ Propaganda institucional</div>
+        <div class="mm-leaf">→ Ufanismo + popularidade</div>
+        <div class="mm-leaf">→ Humanizar o governante</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FLASH CARDS -->
+  <h3 style="color:var(--gold);margin:2rem 0 .8rem">🃏 Cards de Memorização — Clique para revelar</h3>
+  <div class="flash-grid">
+    <div class="flash-card" onclick="flipCard(this)">
+      <div class="flash-q">Quem chegou ao Espírito Santo em 1535?</div>
+      <div class="flash-a">Vasco Fernandes Coutinho · 23 de maio · Prainha (Vila Velha)</div>
+    </div>
+    <div class="flash-card" onclick="flipCard(this)">
+      <div class="flash-q">O que significa "para inglês ver"?</div>
+      <div class="flash-a">Lei criada só na aparência, sem aplicação real — para satisfazer pressão britânica</div>
+    </div>
+    <div class="flash-card" onclick="flipCard(this)">
+      <div class="flash-q">Qual doença gerou a Revolta da Vacina?</div>
+      <div class="flash-a">VARÍOLA · 1904 · Rio de Janeiro · Oswaldo Cruz</div>
+    </div>
+    <div class="flash-card" onclick="flipCard(this)">
+      <div class="flash-q">O que foi a "cota de sacrifício"?</div>
+      <div class="flash-a">Entrega e destruição de parte da safra de café — política Vargas nos anos 1930 para reduzir oferta e elevar preços</div>
+    </div>
+    <div class="flash-card" onclick="flipCard(this)">
+      <div class="flash-q">O que foi a "meta-síntese" de JK?</div>
+      <div class="flash-a">A construção de BRASÍLIA — capital nova, inaugurada em 1960, símbolo do desenvolvimentismo</div>
+    </div>
+    <div class="flash-card" onclick="flipCard(this)">
+      <div class="flash-q">Quem fundou o Convento da Penha e quando?</div>
+      <div class="flash-a">Frei Pedro Palácios · 1562 · dedicado a São Francisco de Assis · Vila Velha/ES</div>
+    </div>
+    <div class="flash-card" onclick="flipCard(this)">
+      <div class="flash-q">A qual ordem religiosa pertencia José de Anchieta?</div>
+      <div class="flash-a">Companhia de Jesus (Jesuítas) · morreu em 9/06/1597 · Rerigtiba (Anchieta/ES)</div>
+    </div>
+    <div class="flash-card" onclick="flipCard(this)">
+      <div class="flash-q">Qual conflito resultou na independência do Uruguai?</div>
+      <div class="flash-a">Guerra da Cisplatina (1825–1828) · derrota BR em Ituzaingó · mediação inglesa</div>
+    </div>
+    <div class="flash-card" onclick="flipCard(this)">
+      <div class="flash-q">Qual órgão da ONU influenciou o Plano de Metas de JK?</div>
+      <div class="flash-a">CEPAL · criada em 1948 · teoria centro-periferia · industrialização como solução</div>
+    </div>
+    <div class="flash-card" onclick="flipCard(this)">
+      <div class="flash-q">Qual o objetivo do programa "A Semana do Presidente"?</div>
+      <div class="flash-a">Estimular o ufanismo e elevar a popularidade do governo Figueiredo (1979–1985)</div>
+    </div>
+    <div class="flash-card" onclick="flipCard(this)">
+      <div class="flash-q">Qual pintor representou o "mito do encontro pacífico"?</div>
+      <div class="flash-a">Oscar Pereira da Silva · "Desembarque de Cabral" (1900) · caráter pacífico</div>
+    </div>
+    <div class="flash-card" onclick="flipCard(this)">
+      <div class="flash-q">Qual povo indígena é símbolo de resistência no ES?</div>
+      <div class="flash-a">Botocudos (Aimorés) · interior/norte do ES · tronco Macro-Jê</div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- QUIZ -->
+<section class="section" id="quiz" style="background:var(--bg2)">
+<div class="container">
+  <div class="section-title">🎯 Treinamento de Questões</div>
+  <div class="section-sub">12 questões — Banca IDECAN / EsPCEx / UERJ — PMES 2026 estilo</div>
+  <div class="section-divider"></div>
+  <div id="quiz-container"></div>
+  <div id="results" style="margin-top:2rem">
+    <div id="results-panel">
+      <div class="result-score" id="score-pct">0%</div>
+      <div class="result-label">de aproveitamento</div>
+      <div class="result-bars">
+        <div class="rbar rbar-ok"><div class="rbar-val" id="score-ok">0</div><div class="rbar-lbl">✅ Acertos</div></div>
+        <div class="rbar rbar-err"><div class="rbar-val" id="score-err">0</div><div class="rbar-lbl">❌ Erros</div></div>
+        <div class="rbar"><div class="rbar-val" id="score-tot" style="color:var(--gold)">12</div><div class="rbar-lbl">📋 Total</div></div>
+      </div>
+      <div class="result-msg" id="result-msg"></div>
+      <button class="btn btn-gold" onclick="resetQuiz()">🔄 Reiniciar Treinamento</button>
+    </div>
+  </div>
+</div>
+</section>
+
+<footer>
+  <p style="margin-bottom:.5rem">📚 <strong>PMES 2026 — Soldado PM — Módulo 03</strong></p>
+  <p>Material criado por <strong>Professor Thiago Oliveira</strong> · Instagram: <strong>@proftholiveira</strong></p>
+  <p style="margin-top:.5rem">Curso Intensivo <strong>Tropa de Elite de Questões — PMES</strong></p>
+  <p style="margin-top:1rem;font-size:.78rem">Fontes consultadas: IBGE · Fundação Cultural do ES · Boris Fausto — História Concisa do Brasil · Biblioteca da Presidência da República · Museu Nacional da República · José Teixeira de Oliveira — História do Estado do ES</p>
+</footer>
+
+<button id="back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<script>
+// ===== DADOS DAS QUESTÕES =====
+const questoes = [
+  {
+    num: "01",
+    banca: "IDECAN · PMES 2024",
+    enunciado: "O Espírito Santo abriga diversos sítios históricos e culturais de grande importância para o Brasil. Entre esses sítios, destaca-se um santuário religioso que é conhecido por sua antiguidade e significância histórica. Fundado como uma pequena capela dedicada a São Francisco de Assis em 1562, este santuário é considerado um dos mais antigos do país e atrai muitos visitantes e peregrinos ao longo do ano. Sua localização estratégica oferece vistas panorâmicas deslumbrantes, e sua arquitetura reflete a herança colonial do período. Este local não apenas representa um marco religioso, mas também é um importante símbolo cultural e turístico do Espírito Santo. Estamos falando do(a):",
+    source: null,
+    alts: [
+      "Convento da Penha.",
+      "Igreja do Rosário.",
+      "Catedral Metropolitana de Vitória.",
+      "Palácio Anchieta.",
+      "Igreja dos Reis Magos."
+    ],
+    gabarito: 0,
+    gabarito_letra: "A",
+    topico: "Espírito Santo: Colonização e Povoamento / Memória e Patrimônio",
+    contexto: "A fundação do Espírito Santo está ligada à colonização portuguesa no século XVI. A Igreja Católica desempenhou papel central na ocupação territorial. O Convento da Penha, localizado em Vila Velha, é o símbolo máximo desse período.",
+    conceito: "O Convento da Penha foi fundado em 1562 por Frei Pedro Palácios, como uma pequena capela dedicada a São Francisco de Assis. Localiza-se no alto de um penhasco em Vila Velha e é um dos santuários mais antigos e visitados do Brasil.",
+    analise: [
+      {letra:"A", status:"correct", texto:"Convento da Penha — CORRETA. Fundado em 1562 por Frei Pedro Palácios. Localizado em Vila Velha, sobre um penhasco. Originalmente dedicado a São Francisco de Assis. Tornou-se Santuário de N.ª Sra. da Penha."},
+      {letra:"B", status:"wrong", texto:"Igreja do Rosário — INCORRETA. Também em Vila Velha, é a igreja cristã mais antiga do Brasil ainda em funcionamento (1551). É anterior ao Convento da Penha, mas não se encaixa na data 1562 do enunciado."},
+      {letra:"C", status:"wrong", texto:"Catedral Metropolitana de Vitória — INCORRETA. Construída no século XX (iniciada em 1920), não possui a antiguidade colonial descrita."},
+      {letra:"D", status:"wrong", texto:"Palácio Anchieta — INCORRETO. Tem origem no Colégio de São Tiago (1551), mas é sede do Poder Executivo estadual — função política/administrativa, não santuário religioso fundado em 1562."},
+      {letra:"E", status:"wrong", texto:"Igreja dos Reis Magos — INCORRETA. Construída pelos jesuítas no século XVII (início de 1600) em Nova Almeida (Serra). Não coincide com a data de 1562."}
+    ],
+    pegadinha: "A banca coloca a Igreja do Rosário para confundir — ela é mais antiga (1551), mas não foi fundada em 1562. Preste atenção à data específica do enunciado.",
+    bizu: "PENHA = 1562 = Frei Pedro Palácios = São Francisco = Vila Velha = penhasco. Grave: '15-62 = PEdra (penhasco) e FRancisco'.",
+    resumo: "O Convento da Penha (1562) é o santuário fundado por Frei Pedro Palácios em Vila Velha — um dos mais antigos e importantes do Brasil."
+  },
+  {
+    num: "02",
+    banca: "IDECAN · PMES 2024",
+    enunciado: "A vinte e três de maio de 1535, oitava de Pentecostes (domingo), a caravela [do donatário] aportou à sua Capitania, aproando em uns terrenos baixos, ao fundo de uma enseada, bem junto ao Monte Moreno, à esquerda da entrada da baía que julgaram ser um rio. − O primeiro contato com a terra revelou os tropeços que aguardavam aquele pugilo de aventureiros: os índios preparavam uma recepção nada cordial. Postando-se armados em grupos na praia, mostravam-se dispostos a impedir o desembarque.\n(OLIVEIRA, José Teixeira de. História do estado do Espírito Santo. Vitória: FCES, 1975. p. 35.)\nAssinale a afirmativa que corresponde corretamente a um dos povos que habitavam o território que veio a se constituir como a capitania do Espírito Santo, à época do evento narrado:",
+    source: "(OLIVEIRA, José Teixeira de. História do estado do Espírito Santo. Vitória: Fundação Cultural do Espírito Santo, 1975. p. 35.)",
+    alts: [
+      "Yanomami.",
+      "Parintintin.",
+      "Guaranis.",
+      "Kaingang.",
+      "Botocudos."
+    ],
+    gabarito: 4,
+    gabarito_letra: "E",
+    topico: "Espírito Santo: Colonização e Povoamento / Povos Indígenas",
+    contexto: "A chegada de Vasco Fernandes Coutinho em maio de 1535 marcou o início da colonização portuguesa no ES. O território capixaba era habitado por diversas nações indígenas com culturas distintas.",
+    conceito: "Os Tupinikins eram predominantes no litoral capixaba em 1535, mas a banca IDECAN adota os Botocudos (Aimorés) como resposta para questões sobre povos da Capitania do ES, dada a força dessa etnia na historiografia da resistência indígena capixaba.",
+    analise: [
+      {letra:"A", status:"wrong", texto:"Yanomami — INCORRETA. Povo habitante da Amazônia, no norte do Brasil. Sem relação com o território capixaba."},
+      {letra:"B", status:"wrong", texto:"Parintintin — INCORRETA. Povo Tupi-Kawahiva da bacia do Rio Madeira, no Amazonas. Sem relação com o ES."},
+      {letra:"C", status:"wrong", texto:"Guaranis — INCORRETA. Povo Tupi predominante no sul do Brasil, Paraguai e Argentina. Não habitavam o ES."},
+      {letra:"D", status:"wrong", texto:"Kaingang — INCORRETA. Povo Macro-Jê do planalto sul-sudeste. Não habitavam o litoral ou o ES colonial."},
+      {letra:"E", status:"correct", texto:"Botocudos — CORRETA. Gabarito oficial da IDECAN. A historiografia capixaba sobre resistência indígena destaca os Botocudos/Aimorés como os principais povos resistentes à ocupação do território do ES, sendo referência nas provas da banca para este tema."}
+    ],
+    pegadinha: "Todos os erros são povos reais, mas de regiões completamente diferentes do Brasil. Qualquer coisa que não seja Botocudos entre essas opções é pegadinha geográfica.",
+    bizu: "B-O-T-O-C-U-D-O-S = Bravos, Obstinados, Territórios Capixabas, Resistência. São os guerreiros do ES na prova IDECAN.",
+    resumo: "Para a IDECAN, os Botocudos (Aimorés) são o povo indígena de referência da Capitania do Espírito Santo — símbolo da resistência à colonização portuguesa."
+  },
+  {
+    num: "03",
+    banca: "IDECAN · PMES 2024",
+    enunciado: "Pelo tratado anglo-brasileiro de 1826, todo o tráfico escravo brasileiro se tornou ilegal em março de 1830. O governo brasileiro se viu imediatamente sob intensa pressão britânica para cumprir sua obrigação de criar e colocar em vigor leis proibindo a importação de escravos no Brasil. Finalmente, foi aprovada uma lei em 7 de novembro de 1831. Mas, pelo visto, era apenas 'para inglês ver'.\nConsiderando o contexto histórico da expressão 'para inglês ver' e sua relação com a legislação citada, assinale a afirmativa correta:",
+    source: "(CARVALHO, José Murilo de (Coord.). A construção nacional: 1830-1889. Vol. 2. Rio de Janeiro: Objetiva, 2012. p. 24.)",
+    alts: [
+      "A expressão refere-se às políticas que implementaram reformas substanciais e efetivas para modernizar a economia, erradicando práticas arcaicas como a escravidão sem contradições.",
+      "A expressão está associada ao sistema legislativo que promoveu reformas sociais genuínas, destacando-se pela eliminação rápida e eficaz da escravidão.",
+      "A expressão descreve medidas severas do governo brasileiro contra o comércio escravista realizado pela Inglaterra, visando transformar a estrutura social do país.",
+      "A expressão surgiu em resposta às leis rigorosas aplicadas pelo governo para abolir a escravidão, destacando o compromisso genuíno com a abolição.",
+      "A expressão reflete a criação de leis vistas como simbólicas, não efetivamente aplicadas, que visavam acalmar pressões internacionais, especialmente britânicas, enquanto a prática da escravidão continuava internamente."
+    ],
+    gabarito: 4,
+    gabarito_letra: "E",
+    topico: "História do Brasil Império / História Econômica e Social",
+    contexto: "A expressão 'para inglês ver' é um marco do vocabulário político brasileiro do século XIX. A Lei de 1831 proibiu formalmente o tráfico negreiro, mas nunca foi aplicada na prática.",
+    conceito: "'Para inglês ver' = algo feito apenas para as aparências, sem intenção real de cumprimento. A lei existia só no papel, criada para satisfazer a diplomacia britânica sem alterar a estrutura escravocrata interna.",
+    analise: [
+      {letra:"A", status:"wrong", texto:"INCORRETA. A expressão indica exatamente o oposto: a ausência de reformas efetivas. O Brasil NÃO implementou mudanças reais."},
+      {letra:"B", status:"wrong", texto:"INCORRETA. Não houve eliminação rápida nem eficaz. A resistência das elites adiou o fim da escravidão por décadas."},
+      {letra:"C", status:"wrong", texto:"INCORRETA. As medidas não foram severas. O Brasil foi conivente com a continuidade do tráfico para manter a produção cafeeira."},
+      {letra:"D", status:"wrong", texto:"INCORRETA. O compromisso era meramente simbólico — o oposto do 'compromisso genuíno' citado."},
+      {letra:"E", status:"correct", texto:"CORRETA. Define com precisão o termo: leis de caráter puramente simbólico, sem aplicação ou fiscalização, cujo único objetivo era neutralizar a pressão britânica enquanto a escravidão continuava internamente."}
+    ],
+    pegadinha: "As alternativas A, B e D afirmam que o Brasil realmente aplicou a lei ou tinha compromisso genuíno. Sempre errado. A lei de 1831 foi um instrumento diplomático, não uma real abolição.",
+    bizu: "LEI 1831 = 'L'ei 'E'nganosa 'I' = só para inglês ver. Escravidão continuou mais 57 anos depois (até 1888).",
+    resumo: "A Lei de 1831 ('para inglês ver') foi simbólica: criada para satisfazer a pressão britânica sem alterar a prática escravista brasileira."
+  },
+  {
+    num: "04",
+    banca: "IDECAN · PMES 2024",
+    enunciado: "Vinte anos após a fundação da Capitania do Espírito Santo, José de Anchieta a visitou como enviado da Europa para transmitir valores cristãos aos indígenas em 1553. Acredita-se que ele viajasse ao Espírito Santo pelo menos uma vez por ano, até que, em 1579, iniciou a fixação dos religiosos de sua ordem na aldeia de Rerigtiba (em tupi, 'lugar de muitas ostras', atual Anchieta), onde, entre 1587 e 1592, permaneceu como líder de sua ordem. Lá, viveu boa parte da vida e faleceu, em 9 de junho de 1597.\nConsiderando o contexto político, assinale a afirmativa que corresponde corretamente à ordem religiosa à qual pertenceu José de Anchieta (1534-1597):",
+    source: "(Adapt. JANUZZI, Nicolle. G1, 14 jun. 2022.)",
+    alts: [
+      "Ordem de São Bento (Beneditinos).",
+      "Ordem dos Pregadores (Dominicanos).",
+      "Ordem dos Cistercienses (Cistercienses).",
+      "Companhia de Jesus (Jesuítas).",
+      "Ordem dos Frades Menores (Franciscanos)."
+    ],
+    gabarito: 3,
+    gabarito_letra: "D",
+    topico: "Espírito Santo: Colonização e Povoamento / Memória e Patrimônio",
+    contexto: "A Igreja Católica e a Coroa Portuguesa eram inseparáveis. A catequização dos indígenas era estratégia de expansão colonial. A Companhia de Jesus foi a ordem protagonista no Brasil colonial.",
+    conceito: "A Companhia de Jesus (Jesuítas), fundada por Santo Inácio de Loyola em 1534, chegou ao Brasil em 1549. José de Anchieta, o 'Apóstolo do Brasil', foi seu maior expoente no ES, falecendo em Rerigtiba (Anchieta/ES) em 1597.",
+    analise: [
+      {letra:"A", status:"wrong", texto:"Beneditinos — INCORRETA. Chegaram ao Brasil apenas em 1581. Importante atuação econômica, mas não foram os missionários de Anchieta."},
+      {letra:"B", status:"wrong", texto:"Dominicanos — INCORRETA. Atuação no Brasil foi posterior e focada em teologia e Inquisição, não na catequização inicial capixaba."},
+      {letra:"C", status:"wrong", texto:"Cistercienses — INCORRETA. Sem atuação missionária relevante na colonização inicial do Brasil."},
+      {letra:"D", status:"correct", texto:"Companhia de Jesus (Jesuítas) — CORRETA. Anchieta pertencia à Companhia de Jesus. Os jesuítas foram os protagonistas da missão educativa e catequética no Brasil colonial."},
+      {letra:"E", status:"wrong", texto:"Franciscanos — INCORRETA. Chegaram ao Brasil em 1585, após Anchieta já estar no ES. Fundaram o Convento da Penha, mas não eram a ordem de Anchieta."}
+    ],
+    pegadinha: "A banca coloca Franciscanos para confundir — os franciscanos têm relação com o ES (Convento da Penha), mas não eram a ordem de Anchieta. Anchieta = Jesuíta, sempre.",
+    bizu: "AN-CHIETA = JE-SU-ÍTA (4 sílabas cada). Cole na memória: Anchieta era jesuíta, e os jesuítas chegaram em 1549 ao Brasil.",
+    resumo: "José de Anchieta pertencia à Companhia de Jesus (Jesuítas) — a principal ordem missionária do Brasil colonial."
+  },
+  {
+    num: "05",
+    banca: "IDECAN · PMES 2024",
+    enunciado: "O navegador [português] chegou na praia de Vila Velha em 23 de maio de 1535 e lá fundou o primeiro povoamento local. Batizou a terra de Espírito Santo em homenagem à terceira pessoa da Santíssima Trindade da Igreja Católica. Ele dividiu a capitania em sesmarias e as distribuiu entre os 60 colonizadores que o acompanharam ao local.\n(IBGE. Espírito Santo. Disponível em: https://cidades.ibge.gov.br.)\nO texto refere-se ao fidalgo português, primeiro donatário da Capitania do Espírito Santo, chamado:",
+    source: "(IBGE. Espírito Santo. Disponível em: cidades.ibge.gov.br. Acesso em: 1 jul. 2024.)",
+    alts: [
+      "Vasco Fernandes Coutinho.",
+      "Gago Coutinho.",
+      "Martim Afonso de Sousa.",
+      "Duarte Coelho.",
+      "Pero de Góis da Silveira."
+    ],
+    gabarito: 0,
+    gabarito_letra: "A",
+    topico: "Espírito Santo: Colonização e Povoamento",
+    contexto: "O sistema de Capitanias Hereditárias (1534) dividiu o litoral brasileiro. Cada capitania tinha um donatário responsável pela colonização. O ES recebeu Vasco Fernandes Coutinho.",
+    conceito: "Vasco Fernandes Coutinho foi um militar veterano que recebeu a doação da Capitania do Espírito Santo. Desembarcou em Vila Velha (Prainha) em 23 de maio de 1535 e fundou o primeiro povoamento. Batizou a terra de 'Espírito Santo' por ter chegado no período de Pentecostes.",
+    analise: [
+      {letra:"A", status:"correct", texto:"Vasco Fernandes Coutinho — CORRETA. Primeiro donatário do ES. Chegou em 23/05/1535. Fundou o primeiro povoamento. Distribuiu sesmarias entre 60 colonizadores."},
+      {letra:"B", status:"wrong", texto:"Gago Coutinho — INCORRETA. Carlos Viegas Gago Coutinho foi aviador e geógrafo português do século XX, realizador da 1ª travessia aérea do Atlântico Sul (1922). Sem relação com o período colonial."},
+      {letra:"C", status:"wrong", texto:"Martim Afonso de Sousa — INCORRETO. Foi donatário de São Vicente, a primeira capitania efetivamente colonizada, mas não tem relação com o ES."},
+      {letra:"D", status:"wrong", texto:"Duarte Coelho — INCORRETO. Foi o donatário de Pernambuco — a capitania mais próspera do Nordeste."},
+      {letra:"E", status:"wrong", texto:"Pero de Góis da Silveira — INCORRETO. Foi donatário da Capitania de São Tomé (atual norte do RJ). Enfrentou grandes dificuldades com indígenas."}
+    ],
+    pegadinha: "A pegadinha mais perigosa é 'Gago Coutinho' — o sobrenome Coutinho é igual, mas ele é do século XX e não tem nada a ver com a colonização. Cuidado com nomes parecidos!",
+    bizu: "VASCO FERNANDES COUTINHO: 'VFC' = Veio, Fundou, Capitania. 1535, Vila Velha, Espírito Santo, 60 colonizadores, sesmarias.",
+    resumo: "Vasco Fernandes Coutinho foi o primeiro donatário da Capitania do ES — chegou em 23/05/1535 à Prainha (Vila Velha)."
+  },
+  {
+    num: "06",
+    banca: "IDECAN · PMES 2024",
+    enunciado: "O Espírito Santo tem ainda a sua estrutura econômica à base do café, embora não seja dos mais famosos, bem definido pelo fato de que, na época da queima do café, os plantadores de Minas compravam safras capixabas para entregá-las à 'cota de sacrifício'.\n(IBGE. Enciclopédia dos Municípios Brasileiros. Vol. I. Rio de Janeiro: IBGE, 1957. p. 40.)\nQuanto à chamada 'cota de sacrifício' existente no contexto da produção cafeeira, é correto afirmar que:",
+    source: "(IBGE. Enciclopédia dos Municípios Brasileiros. Vol. I. Rio de Janeiro: IBGE, 1957. p. 40.)",
+    alts: [
+      "foi uma medida adotada pelo governo brasileiro na década de 1930 para estabilizar os preços do café, obrigando os produtores a destruir parte de sua produção devido à superprodução e à queda da demanda internacional.",
+      "envolveu a doação de excedentes de café para países Aliados, como ajuda humanitária, durante a Primeira República, buscando melhorar as relações diplomáticas no contexto da Primeira Guerra Mundial.",
+      "surgiu como estratégia durante a crise do café na década de 1950, onde o governo incentivou a produção em larga escala e a exportação maciça, ignorando as flutuações do mercado internacional.",
+      "foi uma política implementada no final do século XIX, para incentivar a exportação de café, aumentando a produção e os estoques nacionais para dominar o mercado internacional.",
+      "foi introduzida para promover a substituição do cultivo de café por outras culturas agrícolas mais lucrativas, como a soja e o milho, a partir da década de 1970, no contexto da Revolução Verde."
+    ],
+    gabarito: 0,
+    gabarito_letra: "A",
+    topico: "História do Brasil República (Era Vargas) / Ciclo do Café",
+    contexto: "O Crash de 1929 destruiu a economia cafeeira. O Brasil acumulava estoques gigantescos sem compradores. Getúlio Vargas criou a 'cota de sacrifício' para salvar os produtores.",
+    conceito: "A 'cota de sacrifício' foi um mecanismo de intervenção estatal da Era Vargas (anos 1930): os fazendeiros entregavam uma porcentagem da safra ao Estado, que queimava o excedente para reduzir a oferta e forçar alta nos preços do café.",
+    analise: [
+      {letra:"A", status:"correct", texto:"CORRETA. Descreve precisamente a 'cota de sacrifício': medida dos anos 1930, governo Vargas, forçava destruição do excedente de café para reduzir oferta e estabilizar preços após a crise de 1929."},
+      {letra:"B", status:"wrong", texto:"INCORRETA. Não houve doação de café para países aliados como ajuda humanitária. A lógica era econômica, não diplomática/humanitária."},
+      {letra:"C", status:"wrong", texto:"INCORRETA. O período da cota de sacrifício foi nos anos 1930, não 1950. Além disso, a estratégia era de REDUÇÃO, não de produção em larga escala."},
+      {letra:"D", status:"wrong", texto:"INCORRETA. A cota de sacrifício não existia no final do séc. XIX. Nesse período, a política era de expansão, não de destruição de estoques."},
+      {letra:"E", status:"wrong", texto:"INCORRETA. A cota não tinha relação com Revolução Verde (anos 1970) nem com substituição por soja/milho. Eram contextos e objetivos completamente distintos."}
+    ],
+    pegadinha: "A banca muda a ÉPOCA: coloca a cota na Primeira Guerra, nos anos 1950 ou na Revolução Verde. Sempre erro — a cota de sacrifício é dos anos 1930, governo Vargas, crise pós-1929.",
+    bizu: "1929 (crash) → 1930 (Vargas) → QUEIMA O CAFÉ = 'cota de sacrifício'. Sacrifício = destruição do excedente para salvar o preço.",
+    resumo: "A 'cota de sacrifício' foi política de Vargas nos anos 1930: destruir parte da safra de café para reduzir a oferta e estabilizar preços após o Crash de 1929."
+  },
+  {
+    num: "07",
+    banca: "IDECAN · PMES 2024",
+    enunciado: "Em 1825, uma rebelião regional proclamou a separação do Brasil e a incorporação do futuro Uruguai às Províncias Unidas do Rio da Prata. Esse fato precipitou a guerra entre Brasil e Buenos Aires, a partir de dezembro de 1825. A guerra foi um desastre militar para os brasileiros, vencidos em Ituzaingó (1827), e uma catástrofe financeira para as duas partes envolvidas. A paz foi alcançada com a mediação da Inglaterra, interessada em restaurar as transações comerciais normais que o conflito aniquilara. O tratado de paz que pôs fim ao conflito garantiu o surgimento do Uruguai como país independente e a livre navegação do [rio da] Prata.\n(FAUSTO, Boris. História concisa do Brasil. São Paulo: Edusp, 2002. p. 83.)\nTal conflito ficou conhecido na historiografia brasileira como:",
+    source: "(FAUSTO, Boris. História concisa do Brasil. São Paulo: Edusp/Imprensa Oficial do Estado, 2002. p. 83.)",
+    alts: [
+      "Revolução Farroupilha.",
+      "Guerra do Paraguai.",
+      "Guerra da Cisplatina.",
+      "Revolução Federalista.",
+      "Guerra do Prata."
+    ],
+    gabarito: 2,
+    gabarito_letra: "C",
+    topico: "História do Brasil Império / História das Relações Internacionais",
+    contexto: "O Primeiro Reinado (D. Pedro I, 1822–1831) foi marcado por conflitos de fronteira. A Província Cisplatina, anexada por D. João VI em 1821, era disputada com as Províncias Unidas do Rio da Prata.",
+    conceito: "A Guerra da Cisplatina (1825–1828) foi o conflito entre o Brasil Imperial e as Províncias Unidas do Rio da Prata pela Província Cisplatina (atual Uruguai). A derrota brasileira em Ituzaingó e a mediação inglesa resultaram na independência do Uruguai em 1828.",
+    analise: [
+      {letra:"A", status:"wrong", texto:"Revolução Farroupilha — INCORRETA. Conflito interno do Rio Grande do Sul (1835–1845), sem relação com o Uruguai ou a Argentina."},
+      {letra:"B", status:"wrong", texto:"Guerra do Paraguai — INCORRETA. Ocorreu em 1864–1870. Foi a Tríplice Aliança (Brasil + Argentina + Uruguai) contra o Paraguai — contexto completamente diferente."},
+      {letra:"C", status:"correct", texto:"Guerra da Cisplatina — CORRETA. O texto descreve exatamente este conflito: 1825, rebelião na Cisplatina, guerra com Buenos Aires, derrota em Ituzaingó (1827), mediação inglesa, independência do Uruguai (1828)."},
+      {letra:"D", status:"wrong", texto:"Revolução Federalista — INCORRETA. Conflito civil no Sul do Brasil (1893–1895), no período republicano."},
+      {letra:"E", status:"wrong", texto:"Guerra do Prata — INCORRETA. Embora o Prata seja a região geográfica, o nome historiográfico correto é Guerra da Cisplatina."}
+    ],
+    pegadinha: "A 'Guerra do Paraguai' é a armadilha principal — é o conflito mais famoso do Brasil Imperial e muitos confundem. Mas o texto fala em 1825, Ituzaingó, independência do Uruguai — isso é a Cisplatina.",
+    bizu: "CISPLATINA = 'CIS' (aquém) + PLATINA (Rio da Prata). A Cisplatina era o território 'aquém do Prata'. A guerra foi para ficar com ele, mas o Uruguai saiu independente.",
+    resumo: "Guerra da Cisplatina (1825–1828): Brasil x Argentina pela Província Cisplatina. Resultado: Uruguai independente, mediado pela Inglaterra."
+  },
+  {
+    num: "08",
+    banca: "UERJ · CBM-RJ 2026",
+    enunciado: "A concessão da TVS foi dada a Silvio Santos durante a presidência de Figueiredo. Logo depois, o apresentador criou um programa para divulgar os feitos do regime. O miniprograma 'A Semana do Presidente', custeado pelo Estado, era uma espécie de boletim que mostrava os eventos aos quais o presidente havia comparecido nos dias precedentes.\n(Adaptado de memoriasdaditadura.org.br)\nDurante a presidência de João Batista Figueiredo (1979-1985), a veiculação do programa de TV citado cumpria os seguintes propósitos políticos:",
+    source: "(Adaptado de memoriasdaditadura.org.br)",
+    alts: [
+      "promover o militarismo e assegurar o civismo popular.",
+      "difundir o cristianismo e promover a moralidade religiosa.",
+      "estimular o ufanismo e elevar a popularidade governamental.",
+      "exaltar o desenvolvimentismo e combater o analfabetismo funcional."
+    ],
+    gabarito: 2,
+    gabarito_letra: "C",
+    topico: "História do Brasil República — Ditadura Militar e Processo de Abertura",
+    contexto: "O final do regime militar (1979–1985) foi marcado por crise econômica, desgaste político e pressão popular por redemocratização. O governo usou a TV como ferramenta de propaganda.",
+    conceito: "O programa 'A Semana do Presidente' era propaganda institucional do governo Figueiredo: mostrava atividades presidenciais para humanizar o governante, estimular otimismo (ufanismo) e tentar recuperar a popularidade do regime em queda.",
+    analise: [
+      {letra:"A", status:"wrong", texto:"INCORRETA. O objetivo não era 'promover o militarismo'. O foco era a imagem do presidente, não a doutrina militar ou o civismo como disciplina."},
+      {letra:"B", status:"wrong", texto:"INCORRETA. O regime militar não utilizava propaganda religiosa como instrumento central. A ditadura era laica em seu discurso oficial."},
+      {letra:"C", status:"correct", texto:"CORRETA. O programa estimulava o sentimento de progresso e orgulho nacional (ufanismo) ao mostrar o presidente ativo. O objetivo era elevar a popularidade do governo durante a crise."},
+      {letra:"D", status:"wrong", texto:"INCORRETA. O programa não era um projeto educacional. O 'desenvolvimentismo' era discurso de governos anteriores; Figueiredo enfrentava crise, não desenvolvimento."}
+    ],
+    pegadinha: "A banca testa se você sabe a diferença entre ufanismo (sentimento de orgulho/progresso) e outros conceitos. Ufanismo = fazer a população se sentir bem com o país. Isso era o objetivo da propaganda.",
+    bizu: "SEMANA do Presidente = UFANISMO + POPULARIDADE. Figueiredo queria parecer que o Brasil avançava, mesmo com a crise. Propaganda clássica.",
+    resumo: "O programa 'A Semana do Presidente' era propaganda institucional para estimular o ufanismo e elevar a popularidade do governo Figueiredo (1979–1985)."
+  },
+  {
+    num: "09",
+    banca: "UERJ · CBM-RJ 2026",
+    enunciado: "A imagem reproduz a tela do início do século XX, de autoria de Oscar Pereira da Silva ('Desembarque de Pedro Álvares Cabral em Porto Seguro em 1500', óleo sobre tela, 1900), que buscou representar a chegada dos portugueses em terras americanas e a maneira como teria acontecido esse encontro entre europeus e indígenas.\nUm aspecto da representação desse encontro, destacado na tela, é:",
+    source: "(Tela: enciclopedia.itaucultural.org.br)",
+    alts: [
+      "caráter pacífico.",
+      "igualdade bélica.",
+      "disputa civilizacional.",
+      "compartilhamento cultural."
+    ],
+    gabarito: 0,
+    gabarito_letra: "A",
+    topico: "História do Brasil Colonial — Colonização, sociedade colonial e resistências indígenas",
+    contexto: "A tela foi produzida em 1900, quando o Brasil recém-completou 400 anos do 'descobrimento'. A historiografia oficial buscava criar um 'mito de fundação' da nação baseado em harmonia e ordem.",
+    conceito: "A obra de Oscar Pereira da Silva constrói a narrativa do 'mito do encontro pacífico': portugueses chegam de forma ordeira, indígenas observam sem conflito aparente. Isso silencia a violência real da colonização. É um instrumento de construção de identidade nacional do início do séc. XX.",
+    analise: [
+      {letra:"A", status:"correct", texto:"Caráter pacífico — CORRETA. A tela mostra um 'encontro' controlado, sem batalha explícita. A narrativa visual é de chegada serena. É o 'mito do encontro pacífico' construído pela historiografia oficial."},
+      {letra:"B", status:"wrong", texto:"Igualdade bélica — INCORRETA. A tela mostra profunda desigualdade: portugueses armados com armas de fogo e artilharia, indígenas sem proteção equivalente."},
+      {letra:"C", status:"wrong", texto:"Disputa civilizacional — INCORRETA. Embora a colonização fosse isso, a tela NÃO mostra conflito ou disputa. Ela retrata a chegada como algo sereno e ordeiro."},
+      {letra:"D", status:"wrong", texto:"Compartilhamento cultural — INCORRETA. Não há troca, diálogo ou interação cultural na cena. Há apenas observação e chegada, sem intercâmbio de bens ou saberes."}
+    ],
+    pegadinha: "A pegadinha é confundir o que a TELA representa com o que a colonização REALMENTE foi. A questão pergunta sobre a representação artística, não sobre a realidade histórica. A tela = pacífico. A realidade = violento.",
+    bizu: "Oscar Pereira da Silva = PINTOR DO MITO PACÍFICO. A tela é de 1900, centenário do 'descobrimento'. Pintada para celebrar, não para denunciar.",
+    resumo: "A tela de Oscar Pereira da Silva (1900) representa o 'caráter pacífico' do encontro — o mito histórico do contato harmonioso entre portugueses e indígenas."
+  },
+  {
+    num: "10",
+    banca: "Exército · EsPCEx 2025",
+    enunciado: "No início do Século XX, a população do Rio de Janeiro enfrentava sérios problemas sociais e de saneamento, com frequentes epidemias que levavam milhares de pessoas à morte. Em 1904, por preconceito, desinformação e descontentamento da população carioca com o Governo Federal, ocorreu um episódio na cidade do Rio de Janeiro que entraria para a história como a 'Revolta da Vacina'. A revolta da população teve como estopim a decretação, pelo presidente Rodrigues Alves, da obrigatoriedade de vacinação para conter uma epidemia local de:",
+    source: null,
+    alts: [
+      "peste bubônica.",
+      "varíola.",
+      "gripe espanhola.",
+      "meningite.",
+      "febre amarela."
+    ],
+    gabarito: 1,
+    gabarito_letra: "B",
+    topico: "História do Brasil República — República Velha / Modernização Autoritária",
+    contexto: "O Rio de Janeiro era chamado de 'túmulo dos estrangeiros' pelas epidemias. O governo Rodrigues Alves (1902–1906) promoveu reforma urbana e sanitária radical, com o sanitarista Oswaldo Cruz no centro das ações.",
+    conceito: "A Revolta da Vacina (1904) foi desencadeada pela vacinação obrigatória contra a varíola. Enquanto febre amarela era combatida com controle de mosquitos e a peste bubônica com caça a ratos, apenas a varíola exigia vacinação da população.",
+    analise: [
+      {letra:"A", status:"wrong", texto:"Peste bubônica — INCORRETA. Combatida com extermínio de ratos (o governo pagava por cauda de rato entregue). Não havia vacina obrigatória para a população."},
+      {letra:"B", status:"correct", texto:"Varíola — CORRETA. A vacinação obrigatória contra a varíola foi o estopim da revolta. A população reagiu à imposição, à desinformação e ao descontentamento acumulado com as reformas urbanas."},
+      {letra:"C", status:"wrong", texto:"Gripe Espanhola — INCORRETA. A Gripe Espanhola atingiu o Brasil em 1918 — 14 anos depois da Revolta da Vacina."},
+      {letra:"D", status:"wrong", texto:"Meningite — INCORRETA. Não foi foco das campanhas sanitárias obrigatórias que deflagraram a revolta em 1904."},
+      {letra:"E", status:"wrong", texto:"Febre amarela — INCORRETA. Combatida com controle do mosquito Aedes aegypti. Oswaldo Cruz ficou famoso pela campanha, mas o método era de extermínio vetorial, não vacinação obrigatória."}
+    ],
+    pegadinha: "A febre amarela é a pegadinha mais frequente — Oswaldo Cruz é muito associado a ela. Mas a REVOLTA foi pela vacina da VARÍOLA. Cada doença tinha seu método: febre amarela = mosquito; varíola = vacina.",
+    bizu: "V-A-C-i-n-a → V-A-R-Í-o-l-a. As duas palavras começam com VA. Revolta da VAcina = VAríola. Simples!",
+    resumo: "A Revolta da Vacina (1904) foi desencadeada pela vacinação obrigatória contra a VARÍOLA — não contra febre amarela, peste bubônica ou gripe espanhola."
+  },
+  {
+    num: "11",
+    banca: "Exército · EsPCEx 2025",
+    enunciado: "Eleito Presidente da República nas eleições de 1955, Juscelino Kubitschek (JK) iniciou seu governo lançando um ambicioso plano nacional de desenvolvimento, conhecido como 'Plano de Metas'. Ali estavam definidos os principais objetivos a serem atingidos durante seu governo, agrupados em cinco setores: energia, transporte, indústria, educação e alimentação.\nRelativamento ao Plano de Metas de JK, analise as assertivas:\nI – Nos setores de indústria e de transporte, foram implantadas novas fábricas de veículos e construídos cerca de 20 mil quilômetros de rodovias.\nII – As metas nos setores de educação e alimentação não foram alcançadas.\nIII – No setor de energia, foram construídas duas grandes usinas hidrelétricas, ambas em Minas Gerais, e a extração de Petróleo cresceu mais de 150%.\nIV – A construção de Brasília, conhecida como 'meta-síntese', era uma das metas originais do Plano.\nAssinale a alternativa que apresenta somente assertivas CORRETAS:",
+    source: null,
+    alts: [
+      "I, II, III e IV.",
+      "I, II e III.",
+      "II, III e IV.",
+      "I, III e IV.",
+      "I, II e IV."
+    ],
+    gabarito: 3,
+    gabarito_letra: "D",
+    topico: "História do Brasil República — Era JK / Plano de Metas",
+    contexto: "Questão clássica que testa o conhecimento sobre o Plano de Metas e o debate entre o relatório oficial do governo JK e a historiografia crítica.",
+    conceito: "PONTO CRÍTICO: A assertiva II é FALSA segundo o Relatório Oficial de Balanço do Plano de Metas (1961), que declarou 100% das metas cumpridas. A EsPCEx adota o relatório oficial, não a crítica historiográfica. Portanto: I=V, II=F, III=V, IV=V → D (I, III e IV).",
+    analise: [
+      {letra:"A", status:"wrong", texto:"I, II, III e IV — INCORRETA. A assertiva II é falsa — o relatório oficial declarou que todas as metas foram alcançadas."},
+      {letra:"B", status:"wrong", texto:"I, II e III — INCORRETA. Inclui a assertiva II, que é falsa."},
+      {letra:"C", status:"wrong", texto:"II, III e IV — INCORRETA. Inclui a assertiva II, que é falsa."},
+      {letra:"D", status:"correct", texto:"I, III e IV — CORRETA. As assertivas I (indústria e transporte ✅), III (energia/Furnas/Petrobras ✅) e IV (Brasília como meta ✅) são corretas. A II (educação e alimentação não alcançadas) é falsa segundo o relatório oficial de 1961."},
+      {letra:"E", status:"wrong", texto:"I, II e IV — INCORRETA. Inclui a assertiva II, que é falsa segundo o critério da banca."}
+    ],
+    pegadinha: "Alunos que estudam por historiadores críticos (Boris Fausto, Celso Furtado) marcam B, pois sabem que educação e alimentação foram negligenciadas. Mas a EsPCEx adotou o relatório OFICIAL do governo JK — que declarou tudo cumprido. Atenção ao critério da banca!",
+    bizu: "Para a EsPCEx: JK disse que fez tudo → acredite no JK. II = FALSA. Gabarito = D (I, III, IV). Para historiadores críticos: II = verdadeira. Saber qual banca é fundamental!",
+    resumo: "Gabarito D (I, III e IV): a assertiva II é FALSA pois o relatório oficial de 1961 declarou 100% das metas cumpridas — incluindo educação e alimentação."
+  },
+  {
+    num: "12",
+    banca: "IDECAN · SEE-PB 2025",
+    enunciado: "Durante o governo de Juscelino Kubitschek, algumas instituições contribuíram para a elaboração e a realização de alguns objetivos propostos no Plano de Metas. Dentre essas instituições, teve destaque a nível internacional um órgão da ONU criado em 1948, que buscava incentivar a cooperação econômica entre os países latino-americanos. Reunindo grandes intelectuais do continente americano, esse órgão defendia a industrialização como uma saída para a superação do subdesenvolvimento na América Latina. Os estudos da economia brasileira realizados por esse órgão serviram de base para elaboração do Plano de Metas.\nEsse órgão ficou conhecido como:",
+    source: null,
+    alts: [
+      "United States Agency for International Development (USAID).",
+      "Comissão Econômica para a América Latina (Cepal).",
+      "Fundo Monetário Internacional (FMI).",
+      "Escola das Américas (SOA).",
+      "Operação Condor (OPCON)."
+    ],
+    gabarito: 1,
+    gabarito_letra: "B",
+    topico: "História do Brasil República — Era JK / Plano de Metas / Política Econômica",
+    contexto: "O Plano de Metas de JK foi influenciado por teorias econômicas desenvolvimentistas. A CEPAL forneceu a base intelectual para a política de industrialização via substituição de importações.",
+    conceito: "CEPAL (Comissão Econômica para a América Latina e o Caribe): órgão da ONU criado em 1948. Defendia a teoria centro-periferia (Raúl Prebisch): países periféricos precisam se industrializar para superar o subdesenvolvimento e parar de depender da exportação de produtos primários.",
+    analise: [
+      {letra:"A", status:"wrong", texto:"USAID — INCORRETA. Agência do governo dos EUA para desenvolvimento internacional. Não é órgão da ONU voltado à teoria econômica latino-americana."},
+      {letra:"B", status:"correct", texto:"CEPAL — CORRETA. Órgão da ONU (1948), defendeu o estruturalismo e a industrialização como solução para o subdesenvolvimento da América Latina. Base teórica do Plano de Metas."},
+      {letra:"C", status:"wrong", texto:"FMI — INCORRETO. Atua na estabilidade financeira global e gestão de crises de dívida. Não é especializado em teorias de desenvolvimento industrial latino-americano."},
+      {letra:"D", status:"wrong", texto:"Escola das Américas (SOA) — INCORRETA. Centro de treinamento militar dos EUA para forças armadas latino-americanas. Foco em segurança, não economia."},
+      {letra:"E", status:"wrong", texto:"Operação Condor — INCORRETA. Articulação de repressão política entre ditaduras do Cone Sul nos anos 1970–1980. Contexto completamente diferente e posterior ao governo JK."}
+    ],
+    pegadinha: "A Operação Condor e a Escola das Américas aparecem para confundir. São completamente fora do contexto — são de repressão política militar, não de cooperação econômica. CEPAL = econômica = desenvolvimento = JK.",
+    bizu: "CEPAL = C (Comissão) E (Econômica) P (para a América) A (Latina) L (e o Caribe) = ONU + 1948 + industrialização + teoria centro-periferia + base do Plano de Metas de JK.",
+    resumo: "A CEPAL (1948, ONU) foi a base intelectual do Plano de Metas de JK — defendia a industrialização como solução para o subdesenvolvimento da América Latina."
+  }
+];
+
+// ===== ESTADO DO QUIZ =====
+let acertos = 0;
+let erros = 0;
+let respondidas = 0;
+
+// ===== RENDER QUIZ =====
+function renderQuiz() {
+  const container = document.getElementById('quiz-container');
+  container.innerHTML = '';
+  acertos = 0; erros = 0; respondidas = 0;
+  questoes.forEach((q, idx) => {
+    const card = document.createElement('div');
+    card.className = 'quiz-card';
+    card.id = 'q' + idx;
+    const letraMap = ['A','B','C','D','E'];
+    let altsHTML = q.alts.map((alt, i) => `
+      <li class="quiz-alt" onclick="responder(${idx}, ${i})" id="alt_${idx}_${i}">
+        <span class="quiz-alt-letter">${letraMap[i]})</span>
+        <span>${alt}</span>
+      </li>`).join('');
+    card.innerHTML = `
+      <div class="quiz-num">Questão ${q.num} · <span style="color:var(--text3)">${q.banca}</span></div>
+      <p class="quiz-enunciado">${q.enunciado.replace(/\n/g,'<br>')}</p>
+      ${q.source ? `<div class="quiz-source">${q.source}</div>` : ''}
+      <ul class="quiz-alts" id="alts_${idx}">${altsHTML}</ul>
+      <div class="quiz-feedback" id="fb_${idx}"></div>
+      <div class="quiz-btns">
+        <button class="qbtn" onclick="toggleComment(${idx})" id="btnCmt_${idx}" style="display:none">👁 Ver explicação</button>
+        ${idx < questoes.length - 1 ? `<button class="qbtn qbtn-primary" onclick="scrollToQ(${idx+1})" id="btnNext_${idx}" style="display:none">Próxima →</button>` : `<button class="qbtn qbtn-primary" onclick="showResults()" id="btnRes_${idx}" style="display:none">📊 Ver Resultado</button>`}
+      </div>
+      <div class="quiz-comment" id="cmt_${idx}"></div>`;
+    container.appendChild(card);
+  });
+}
+
+function responder(qIdx, altIdx) {
+  const q = questoes[qIdx];
+  const altsEl = document.querySelectorAll(`#alts_${qIdx} .quiz-alt`);
+  altsEl.forEach(el => { el.classList.add('disabled'); el.style.pointerEvents='none'; });
+  const fbEl = document.getElementById(`fb_${qIdx}`);
+  const isCorrect = altIdx === q.gabarito;
+  if(isCorrect){
+    altsEl[altIdx].classList.add('correct');
+    fbEl.className = 'quiz-feedback feedback-ok';
+    fbEl.innerHTML = '✅ Correto! Você dominou este ponto.';
+    fbEl.style.display = 'block';
+    acertos++;
+  } else {
+    altsEl[altIdx].classList.add('wrong');
+    altsEl[q.gabarito].classList.add('correct');
+    fbEl.className = 'quiz-feedback feedback-err';
+    fbEl.innerHTML = '❌ Atenção! Revise o comentário abaixo.';
+    fbEl.style.display = 'block';
+    erros++;
+  }
+  respondidas++;
+  renderComment(qIdx);
+  document.getElementById(`cmt_${qIdx}`).classList.add('show');
+  const btnCmt = document.getElementById(`btnCmt_${qIdx}`);
+  if(btnCmt) { btnCmt.style.display='inline-flex'; btnCmt.textContent='🙈 Ocultar explicação'; }
+  const btnNext = document.getElementById(`btnNext_${qIdx}`);
+  if(btnNext) btnNext.style.display='inline-flex';
+  const btnRes = document.getElementById(`btnRes_${qIdx}`);
+  if(btnRes) btnRes.style.display='inline-flex';
+}
+
+function renderComment(qIdx) {
+  const q = questoes[qIdx];
+  const letraMap = ['A','B','C','D','E'];
+  let analiseHTML = q.analise.map(item => `
+    <div class="item-a ${item.status==='correct'?'item-corr':'item-err'}">
+      <strong>${item.letra})</strong> ${item.texto}
+    </div>`).join('');
+  document.getElementById(`cmt_${qIdx}`).innerHTML = `
+    <div class="gabarito-tag">GABARITO: ALTERNATIVA ${q.gabarito_letra}</div>
+    <h4>📚 Tópico: ${q.topico}</h4>
+    <p style="margin-bottom:.8rem"><strong>Contexto:</strong> ${q.contexto}</p>
+    <p style="margin-bottom:.8rem"><strong>📌 Conceito central:</strong> ${q.conceito}</p>
+    <h4 style="margin-top:.8rem">🔍 Análise das alternativas:</h4>
+    <div style="margin:.5rem 0">${analiseHTML}</div>
+    <div class="alert alert-red" style="margin-top:.8rem">
+      <div class="alert-icon">⚠️</div>
+      <div><div class="alert-title">Pegadinha da banca</div>${q.pegadinha}</div>
+    </div>
+    <div class="alert alert-gold" style="margin-top:.5rem">
+      <div class="alert-icon">🧠</div>
+      <div><div class="alert-title">Como memorizar</div>${q.bizu}</div>
+    </div>
+    <div class="alert alert-green" style="margin-top:.5rem">
+      <div class="alert-icon">🔥</div>
+      <div><div class="alert-title">Resumo final</div>${q.resumo}</div>
+    </div>`;
+}
+
+function toggleComment(qIdx) {
+  const cmt = document.getElementById(`cmt_${qIdx}`);
+  const btn = document.getElementById(`btnCmt_${qIdx}`);
+  cmt.classList.toggle('show');
+  btn.textContent = cmt.classList.contains('show') ? '🙈 Ocultar explicação' : '👁 Ver explicação';
+}
+
+function scrollToQ(idx) {
+  const el = document.getElementById('q'+idx);
+  if(el) el.scrollIntoView({behavior:'smooth', block:'start'});
+}
+
+function showResults() {
+  const panel = document.getElementById('results-panel');
+  panel.style.display='block';
+  const pct = Math.round((acertos/questoes.length)*100);
+  document.getElementById('score-pct').textContent = pct+'%';
+  document.getElementById('score-ok').textContent = acertos;
+  document.getElementById('score-err').textContent = erros;
+  document.getElementById('score-tot').textContent = questoes.length;
+  let msg = '';
+  if(pct >= 90) msg = '🏆 EXCELENTE! Você está pronto para a PMES 2026! Domínio completo do conteúdo.';
+  else if(pct >= 70) msg = '💪 MUITO BOM! Você está no caminho certo. Revise os pontos errados e arrase na prova!';
+  else if(pct >= 50) msg = '📚 BOM COMEÇO! Revise os temas onde errou e refaça o treinamento. Você vai melhorar!';
+  else msg = '🎯 HORA DE ESTUDAR! Volte à teoria, revise os módulos e tente novamente. A dedicação vence!';
+  document.getElementById('result-msg').textContent = msg;
+  panel.scrollIntoView({behavior:'smooth'});
+}
+
+function resetQuiz() {
+  document.getElementById('results-panel').style.display='none';
+  renderQuiz();
+  window.scrollTo({top: document.getElementById('quiz').offsetTop - 70, behavior:'smooth'});
+}
+
+// ===== TOPICS TOGGLE =====
+function toggleTopic(id) {
+  const body = document.querySelector(`#${id} .topic-body`);
+  const arrow = document.querySelector(`#${id} .topic-arrow`);
+  body.classList.toggle('open');
+  arrow.style.transform = body.classList.contains('open') ? 'rotate(180deg)' : 'rotate(0deg)';
+}
+
+// ===== FLASH CARDS =====
+function flipCard(el) { el.classList.toggle('flipped'); }
+
+// ===== DARK/LIGHT MODE =====
+function toggleTheme() {
+  document.body.classList.toggle('light-mode');
+  document.getElementById('theme-btn').textContent =
+    document.body.classList.contains('light-mode') ? '🌙 Escuro' : '☀️ Claro';
+}
+
+// ===== PROGRESS BAR =====
+window.addEventListener('scroll', () => {
+  const h = document.documentElement;
+  const pct = (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100;
+  document.getElementById('progress-bar').style.width = pct + '%';
+  const btn = document.getElementById('back-top');
+  btn.classList.toggle('show', h.scrollTop > 400);
+});
+
+// ===== INIT =====
+document.addEventListener('DOMContentLoaded', renderQuiz);
+</script>
+</body>
+</html>
